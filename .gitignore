@@ -1,1 +1,3 @@
+# en tu .gitignore
 *.tex
+!plantilla.tex   # <-- permites solo la plantilla vacía
