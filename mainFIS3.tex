@@ -1,0 +1,266 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\setlist[enumerate]{itemsep=0.5ex, topsep=0.5ex} % <<< Espaciado reducido
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{multicol}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Versión {\fontsize{40}{48}\selectfont \textbf{A}}}
+\rhead{Examen de Fundamentos de Ingeniería del Software \\ 19 de mayo de 2025, Duración: 60 minutos}
+\rfoot{Página \thepage}
+
+\newcounter{pregunta}
+\newenvironment{pregunta}{
+    \refstepcounter{pregunta}
+    \par\noindent\textbf{Pregunta \thepregunta:}\par\vspace{2mm}
+}{\par\vspace{4mm}}
+
+% ---------------------------------------------------------
+\begin{document}
+
+% (el resto de tu documento permanece igual)
+
+
+\begin{center}
+    \Large \textbf{Examen de Fundamentos de Ingeniería del Software} \\[10pt]
+\end{center}
+
+\noindent
+\textbf{Publicación de notas:} Martes, 22 de mayo de 2025 \\
+\textbf{Revisión:} Jueves, 26 de mayo de 2025, 11:00 \\[10pt]
+
+\noindent
+Es preciso identificarse mediante apellidos y nombre, así como el carné de la UPM (o en su defecto DNI o pasaporte). Cualquier dispositivo electrónico, incluidos teléfonos móviles, debe estar apagado y guardado. Es obligatorio entregar el examen, aunque no conteste a ninguna pregunta. No se puede salir del examen durante los primeros 20 minutos. Este examen tiene una duración de 60 minutos y consta de 12 preguntas. Existen diferentes versiones del examen. \\
+Cada pregunta solo tiene una respuesta correcta y todas las preguntas tienen la misma puntuación. Cada respuesta correcta suma 1 punto y cada respuesta incorrecta resta 0,33 puntos. Las respuestas en blanco no suman ni restan. \\
+\textbf{La RESPUESTA DEFINITIVA SE DEBE RELLENAR EN LA PLANTILLA DE RESPUESTAS. Solo se tendrán en cuenta las respuestas especificadas en la plantilla, no se tendrán en cuenta las anotaciones o contestaciones en el resto del examen.}
+
+\subsection*{Ejemplos de rellenado de DNI/NIE/PASSPORT}
+
+\begin{flushleft}
+    \includegraphics[width=0.4\textwidth]{images/imagenes_primera_pagina/image1.png}
+    \includegraphics[width=0.4\textwidth]{images/imagenes_primera_pagina/image2.png}
+    \includegraphics[width=0.4\textwidth]{images/imagenes_primera_pagina/image3.png}
+    \includegraphics[width=0.4\textwidth]{images/imagenes_primera_pagina/image4.png}
+\end{flushleft}
+
+\subsection*{Ejemplos de Respuesta}
+
+\begin{flushleft}
+    \includegraphics[width=0.4\textwidth]{images/imagenes_primera_pagina/image4.png}
+    \includegraphics[width=0.2\textwidth]{images/imagenes_primera_pagina/image17.png}
+    \includegraphics[width=0.2\textwidth]{images/imagenes_primera_pagina/image18.jpg}
+\end{flushleft}
+
+\newpage
+
+% ---------------------- PREGUNTAS ----------------------
+
+\begin{pregunta}
+En la fase de diseño de una aplicación software para una tienda de comercio electrónico se ha añadido una nueva clase al diagrama de clases de diseño cuya responsabilidad es solicitar al usuario la información necesaria para dar de alta un nuevo producto. ¿De qué tipo es la nueva clase que se ha añadido al diagrama?
+\begin{enumerate}[label=(\alph*)]
+    \item Clase del dominio.
+    \item Clase de interfaz de usuario.
+    \item Clase del sistema.
+    \item Controlador.
+\end{enumerate}
+\end{pregunta}
+
+\begin{pregunta}
+Para pasar del diseño A (mostrado a la izquierda) al diseño B (mostrado a la derecha), se ha aplicado:
+\begin{center}
+\begin{minipage}[t]{0.45\textwidth}
+        \centering
+        \textbf{Diseño A}\\
+        \includegraphics[width=0.7\textwidth]{images/image1.jpg}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.45\textwidth}
+        \centering
+        \textbf{Diseño B}\\
+        \includegraphics[width=0.7\textwidth]{images/image2.jpg}
+    \end{minipage}
+\end{center}
+\begin{enumerate}[label=(\alph*)]
+    \item Abstracción por especialización.
+    \item Abstracción por descomposición.
+    \item Abstracción por agregación.
+    \item Ninguna de las otras respuestas es verdadera.
+\end{enumerate}
+\end{pregunta}
+
+\begin{pregunta}
+Acaba de arrancar un proyecto en el que se debe desarrollar una aplicación software para gestionar bancos de cuestionarios. Esta aplicación debe permitir a profesores y alumnos ver los cuestionarios a través de un navegador web, así como descargar dichos cuestionarios en formato PDF. Además, la aplicación debe ofrecer una API a otros sistemas mediante la cual estos sistemas podrán obtener cuestionarios almacenados en el banco en diferentes formatos, incluyendo JSON y XML. ¿Qué patrón arquitectónico sería el más apropiado?
+\begin{enumerate}[label=(\alph*)]
+    \item State-Logic-Display.
+    \item Cliente-Servidor.
+    \item Sense-Compute-Control.
+    \item MVC.
+\end{enumerate}
+\end{pregunta}
+
+\begin{pregunta}
+Dado el siguiente fragmento de un diagrama de clases de diseño y considerando que se ha aplicado el principio de segregación de interfaces, podemos afirmar que:
+\begin{center}
+    \includegraphics[width=0.8\textwidth]{images/image3.jpeg}
+\end{center}
+\begin{enumerate}[label=(\alph*)]
+    \item Se ha aplicado correctamente el principio de segregación de interfaces.
+    \item No se ha aplicado correctamente porque ninguna clase implementa múltiples interfaces.
+    \item No se ha aplicado correctamente porque hay interfaces pesadas.
+    \item No se ha aplicado correctamente porque la clase “RelojInteligente” tiene múltiples responsabilidades.
+\end{enumerate}
+\end{pregunta}
+
+\begin{pregunta}
+Se pretenden realizar pruebas de caja negra utilizando técnicas de particiones de equivalencia y valores límite para una función que recibe un número entre 1 y 100. ¿Qué casos de prueba se podrían definir?
+\begin{enumerate}[label=(\alph*)]
+    \item CP1 (0), CP2 (1), CP3 (100), CP4 (101).
+    \item CP1 (-10), CP2 (50), CP3 (150).
+    \item CP1 (-10), CP2 (0), CP3 (1), CP4 (100), CP5 (101), CP6 (200).
+    \item CP1 (-10), CP2 (1), CP3 (100), CP4 (200).
+\end{enumerate}
+\end{pregunta}
+
+\begin{pregunta}
+Dado el siguiente diagrama de clases y considerando el principio de inversión de dependencias:
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{images/image4.png}
+\end{center}
+\begin{enumerate}[label=(\alph*)]
+    \item Se ha aplicado correctamente porque las clases están desacopladas gracias al uso de interfaces.
+    \item Se ha aplicado correctamente porque la clase “SensorHumedad”, mediante la interfaz “ISensor”, permite su uso externo.
+    \item No se ha aplicado correctamente porque la relación “tiene” debería ser inversa.
+    \item No se ha aplicado correctamente porque existe un alto acoplamiento entre las clases.
+\end{enumerate}
+\end{pregunta}
+
+\begin{pregunta}
+¿Cuál de los siguientes esqueletos de código Java propuestos para la clase A es coherente con el diagrama de clases adjunto?
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{images/image5.png}
+\end{center}
+\begin{enumerate}[label=(\alph*)]
+    \item \texttt{public class A implements I1 \{ public void m1(I2 o)\{\} \}}
+    \item \texttt{public class A implements I1 \{ private List<I2> l; \}}
+    \item \texttt{public class A implements I1 \{ private List<B> l; \}}
+    \item \texttt{public class A extends I1 implements I2 \{\}}
+\end{enumerate}
+\end{pregunta}
+
+\begin{pregunta}
+¿A qué patrón de diseño corresponde el siguiente diagrama de clases?
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{images/image6.png}
+\end{center}
+\begin{enumerate}[label=(\alph*)]
+    \item Command.
+    \item Proxy.
+    \item Observer.
+    \item Adapter.
+\end{enumerate}
+\end{pregunta}
+
+\begin{pregunta}
+La siguiente figura muestra:
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{images/image9.png}
+\end{center}
+\begin{enumerate}[label=(\alph*)]
+    \item Un diagrama de clases con 2 interfaces.
+    \item Un diagrama de componentes con 3 nodos.
+    \item Un diagrama de despliegue con 3 componentes.
+    \item Ninguna de las otras respuestas es verdadera.
+\end{enumerate}
+\end{pregunta}
+
+\begin{pregunta}
+Los diagramas A y B representan el diseño de un software desde dos perspectivas diferentes. ¿Es coherente el diagrama B con el diagrama A?
+\begin{center}
+\begin{minipage}[t]{0.45\textwidth}
+        \centering
+        \textbf{Diagrama A}\\
+        \includegraphics[width=0.7\textwidth]{images/image7.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.45\textwidth}
+        \centering
+        \textbf{Diagrama B}\\
+        \includegraphics[width=0.7\textwidth]{images/image8.png}
+    \end{minipage}
+\end{center}
+\begin{enumerate}[label=(\alph*)]
+    \item Sí.
+    \item No, porque la clase A se relaciona directamente con la clase B.
+    \item No, porque la clase B debería implementar una interfaz.
+    \item No, porque la relación no es una agregación.
+\end{enumerate}
+\end{pregunta}
+
+\begin{pregunta}
+Indique con cuál de los siguientes términos encaja la siguiente definición: “Pruebas realizadas para determinar que un cambio no ha afectado negativamente a la funcionalidad, fiabilidad o rendimiento de un sistema”.
+\begin{enumerate}[label=(\alph*)]
+    \item Pruebas unitarias.
+    \item Pruebas de seguridad.
+    \item Pruebas de regresión.
+    \item Pruebas del sistema.
+\end{enumerate}
+\end{pregunta}
+
+\begin{pregunta}
+¿Cuál es la complejidad ciclomática del siguiente grafo de flujo?
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{images/image10.png}
+\end{center}
+\begin{enumerate}[label=(\alph*)]
+    \item 3.
+    \item 4.
+    \item 5.
+    \item 6.
+\end{enumerate}
+\end{pregunta}
+
+\begin{pregunta}
+Se pretenden realizar pruebas de caja negra empleando la técnica de particiones de equivalencia para el siguiente método:
+\begin{flushleft}
+    public boolean contenidoAccesible(String tipoContenido, String planSuscripcion) { ... }
+\end{flushleft}
+\begin{enumerate}[label=(\alph*)]
+    \item Cada parámetro da lugar a 2 clases de equivalencia.
+    \item Habría que definir un total de 5 casos de prueba.
+    \item El caso CP(“Película”, “Mega”) prueba adecuadamente 2 clases.
+    \item Ninguna de las otras respuestas es verdadera.
+\end{enumerate}
+\end{pregunta}
+
+\begin{pregunta}
+Indique con cuál de los siguientes términos encaja mejor la siguiente definición: “Manera y grado en que las tareas realizadas por un único módulo de software están relacionadas entre sí”.
+\begin{enumerate}[label=(\alph*)]
+    \item Acoplamiento.
+    \item Cohesión.
+    \item Modularidad.
+    \item Abstracción.
+\end{enumerate}
+\end{pregunta}
+
+\begin{pregunta}
+Se han definido casos de prueba aplicando particiones de equivalencia al método setId de la clase Usuario, implementados en JUnit. Si se asume que setId es correcto, es posible afirmar que:
+\begin{center}
+    \includegraphics[width=0.9\textwidth]{images/image11.png}
+\end{center}
+\begin{enumerate}[label=(\alph*)]
+    \item test1 prueba una clase de equivalencia inválida.
+    \item test2 es errónea, no prueba ninguna clase adecuadamente.
+    \item Las pruebas cubren todas las clases de equivalencia.
+    \item Ninguna de las otras respuestas es verdadera.
+\end{enumerate}
+\end{pregunta}
+
+\end{document}
