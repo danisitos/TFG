@@ -1,6 +1,7 @@
 import re
 from pregunta import Pregunta
 from banco import BancoPreguntas
+import sys
 
 def extraer_preguntas_pregunta_env(tex_texto):
     banco = BancoPreguntas()
@@ -56,6 +57,13 @@ def procesar_documento_pregunta_env(original_file, output_file):
     print(f'✅ Documento randomizado generado en: {output_file}')
 
 if __name__ == "__main__":
-    archivo_original = "mainFIS3.tex"
-    archivo_salida = "mainFIS3_randomizado.tex"
+    if len(sys.argv) != 3:
+        print("Uso: python script.py <archivo_original> <archivo_salida>")
+        sys.exit(1)
+
+# archivo_original = "mainFIS3.tex"
+# archivo_salida = "mainFIS3_randomizado.tex"
+    archivo_original = sys.argv[1]
+    archivo_salida = sys.argv[2]
+
     procesar_documento_pregunta_env(archivo_original, archivo_salida)
