@@ -12,7 +12,7 @@ def extraer_preguntas_pregunta_env(tex_texto):
         enunciado = partes[0].strip()
         opciones_raw = partes[1] if len(partes) > 1 else ''
 
-        opciones = re.findall(r'\\item\s+(.*?)(?=\\item|\\end{enumerate})', opciones_raw, re.DOTALL)
+        opciones = re.findall(r'\\item\s*(.*?)(?=\\item|\\end{enumerate})', opciones_raw, re.DOTALL)
 
         pregunta = Pregunta(enunciado, opciones)
         banco.agregar_pregunta(pregunta)
