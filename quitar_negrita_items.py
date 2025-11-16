@@ -2,7 +2,7 @@ import re
 import glob
 import os
 
-for archivo in glob.glob("Main[A-D].tex"):
+def generarSinNegrita(archivo):
     print(f"Procesando {archivo}...")
 
     with open(archivo, "r", encoding="utf-8") as f:
@@ -15,7 +15,7 @@ for archivo in glob.glob("Main[A-D].tex"):
         return "\\item " + texto_limpio
 
     nuevo_contenido = re.sub(
-        r'\\item\s+(.*?)(?=(\\item|\\end\{enumerate\}))',
+        r'\\item\s*(.*?)(?=(\\item|\\end\{enumerate\}))',
         lambda m: quitar_negrita_en_item(m),
         contenido,
         flags=re.DOTALL
@@ -31,3 +31,11 @@ for archivo in glob.glob("Main[A-D].tex"):
     print(f"Copia creada: {archivo_salida}")
 
 print("Hecho.")
+
+if __name__ == "__main__":
+#    for archivo in glob.glob("Main[A-D].tex"):
+#        generarSinNegrita(archivo)
+
+#    generarSinNegrita("AlternativoF.tex")
+
+    generarSinNegrita("MainA.tex")
