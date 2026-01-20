@@ -33,9 +33,9 @@ def generarSinNegrita(archivo):
 print("Hecho.")
 
 if __name__ == "__main__":
-#    for archivo in glob.glob("Main[A-D].tex"):
-#        generarSinNegrita(archivo)
+    for archivo in glob.glob("Main[A-D].tex"):
+        generarSinNegrita(archivo)
 
 #    generarSinNegrita("AlternativoF.tex")
 
-    generarSinNegrita("MainA.tex")
+#    generarSinNegrita("MainA.tex")
