@@ -1,4 +1,0 @@
-MainA : c,b,d,b,c,d,c,a,b,c,d,d,b,d,b
-MainB : b,d,d,d,b,a,d,d,a,a,b,b,c,a,d
-MainC : a,b,a,d,b,a,d,b,b,b,d,b,c,c,c
-MainD : d,a,a,b,a,d,c,b,d,d,a,b,c,a,d

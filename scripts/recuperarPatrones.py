@@ -38,7 +38,7 @@ def extraer_patron_desde_tex(tex: str) -> list[str]:
 if __name__ == "__main__":
     salida = Path("patron.txt")
     lineas = []
-
+#Cuidado con esto, a lo mejor hay que cambiarlo
     for archivo in glob.glob("Main[A-D].tex"):
         tex = Path(archivo).read_text(encoding="utf-8")
         patron = extraer_patron_desde_tex(tex)

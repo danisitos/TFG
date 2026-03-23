@@ -1,3 +1,7 @@
 #.gitignore
 *.tex
 !plantilla.tex   # <-- permito plantilla vacía de ejemplo
+__pycache__/
+.idea/
+output/
+*.pyc
