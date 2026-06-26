@@ -1,0 +1,161 @@
+% Examen de ejemplo: Programación en Python
+% Misma estructura que main.tex (\correcta, \pregunta, \opcionesGrid,
+% \begin{enumerate} exterior). Preámbulo simplificado sin imágenes externas
+% para que compile en cualquier sistema con LaTeX estándar.
+%
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{array}
+
+\newcommand{\correcta}[1]{\textbf{#1}}
+\newcommand{\pregunta}[1][10]{\needspace{#1\baselineskip}\item}
+\newcommand{\opcionesGrid}[5]{%
+  \par\smallskip
+  \setlength{\tabcolsep}{4pt}%
+  \renewcommand{\arraystretch}{1.3}%
+  \noindent\begin{tabular}{@{}>{\bfseries}r @{\ } m{#1} @{\hspace{1.5em}} >{\bfseries}r @{\ } m{#1}@{}}
+    a) & #2 & b) & #3 \\[8pt]
+    c) & #4 & d) & #5 \\
+  \end{tabular}\par\smallskip
+}
+
+\title{Examen de Programación en Python}
+\author{Versión A}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\noindent\textbf{Instrucciones:} cada pregunta tiene una única respuesta correcta. Tiempo estimado: 60 minutos.
+
+\vspace{1em}
+
+\begin{enumerate}[leftmargin=*, itemsep=0.8ex, parsep=0pt, topsep=0.5ex]
+
+\pregunta ¿Qué imprime \texttt{print(2 + 3 * 4)} en Python?
+  \begin{enumerate}[label=\alph*)]
+    \item 20
+    \item \correcta{14}
+    \item 18
+    \item Error de sintaxis
+  \end{enumerate}
+
+\pregunta ¿Cuál es la sintaxis correcta para definir una función en Python?
+  \begin{enumerate}[label=\alph*)]
+    \item \texttt{function f(x):}
+    \item \texttt{func f(x):}
+    \item \correcta{\texttt{def f(x):}}
+    \item \texttt{define f(x):}
+  \end{enumerate}
+
+\pregunta ¿Cuál de estos NO es un tipo nativo de Python?
+  \begin{enumerate}[label=\alph*)]
+    \item \texttt{list}
+    \item \texttt{dict}
+    \item \texttt{tuple}
+    \item \correcta{\texttt{array}}
+  \end{enumerate}
+
+\pregunta ¿Qué operador se usa para potencias en Python?
+  \begin{enumerate}[label=\alph*)]
+    \item \texttt{\^{}}
+    \item \correcta{\texttt{**}}
+    \item \texttt{pow}
+    \item \texttt{\%\%}
+  \end{enumerate}
+
+\pregunta[14] ¿Cuál es la salida de \texttt{len("Python")}?
+  \begin{enumerate}[label=\alph*)]
+    \item 5
+    \item \correcta{6}
+    \item 7
+    \item Error porque no se puede aplicar \texttt{len} a un string
+  \end{enumerate}
+
+\pregunta ¿Qué devuelve la expresión \texttt{[1,2,3][1:]}?
+  \begin{enumerate}[label=\alph*)]
+    \item \texttt{[1]}
+    \item \texttt{[1,2]}
+    \item \correcta{\texttt{[2,3]}}
+    \item \texttt{[3]}
+  \end{enumerate}
+
+\pregunta ¿Cuál es la diferencia principal entre los operadores \texttt{==} e \texttt{is}?
+  \begin{enumerate}[label=\alph*)]
+    \item No hay diferencia, hacen lo mismo.
+    \item \correcta{\texttt{==} compara valores; \texttt{is} compara identidad de objeto en memoria.}
+    \item \texttt{is} compara valores; \texttt{==} compara identidad.
+    \item \texttt{is} solo funciona con cadenas.
+  \end{enumerate}
+
+\pregunta ¿Qué construcción es una \emph{list comprehension}?
+  \opcionesGrid{0.35\textwidth}
+    {\texttt{for x in lista: nueva.append(x*2)}}
+    {\correcta{\texttt{[x*2 for x in lista]}}}
+    {\texttt{\{x*2 for x in lista\}}}
+    {\texttt{(x*2 for x in lista)}}
+
+\pregunta ¿Qué excepción se lanza al evaluar \texttt{1/0} en Python?
+  \begin{enumerate}[label=\alph*)]
+    \item \texttt{ValueError}
+    \item \texttt{ArithmeticError}
+    \item \correcta{\texttt{ZeroDivisionError}}
+    \item No lanza excepción, devuelve \texttt{inf}
+  \end{enumerate}
+
+\pregunta ¿Cómo se importa el módulo \texttt{math} en Python?
+  \begin{enumerate}[label=\alph*)]
+    \item \texttt{include math}
+    \item \texttt{using math}
+    \item \correcta{\texttt{import math}}
+    \item \texttt{require math}
+  \end{enumerate}
+
+\pregunta Un \texttt{dict} en Python es:
+  \begin{enumerate}[label=\alph*)]
+    \item Una secuencia ordenada de valores.
+    \item \correcta{Una colección de pares clave-valor.}
+    \item Una pila LIFO.
+    \item Un conjunto de elementos únicos.
+  \end{enumerate}
+
+\pregunta ¿Para qué sirve el operador \texttt{in} en Python?
+  \begin{enumerate}[label=\alph*)]
+    \item Solo para iterar en un bucle \texttt{for}.
+    \item Solo para comprobar pertenencia en cadenas.
+    \item \correcta{Para iterar en un \texttt{for} y para comprobar pertenencia en un iterable.}
+    \item Para importar módulos.
+  \end{enumerate}
+
+\pregunta ¿Qué es PEP 8?
+  \begin{enumerate}[label=\alph*)]
+    \item El gestor de paquetes oficial de Python.
+    \item \correcta{La guía de estilo oficial de Python.}
+    \item El sistema de tipos estáticos de Python.
+    \item Una versión específica del lenguaje.
+  \end{enumerate}
+
+\pregunta ¿Qué construcción crea una función anónima en Python?
+  \opcionesGrid{0.30\textwidth}
+    {\texttt{anon}}
+    {\texttt{def}}
+    {\correcta{\texttt{lambda}}}
+    {\texttt{func}}
+
+\pregunta ¿Cuál es la salida de \texttt{bool(0)} en Python?
+  \begin{enumerate}[label=\alph*)]
+    \item \texttt{True}
+    \item \correcta{\texttt{False}}
+    \item \texttt{None}
+    \item Error de tipo
+  \end{enumerate}
+
+\end{enumerate}
+
+\end{document}

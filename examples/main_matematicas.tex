@@ -1,0 +1,166 @@
+% Examen de ejemplo: Matemáticas básicas
+% Misma estructura que main.tex (\correcta, \pregunta, \opcionesGrid,
+% \begin{enumerate} exterior). Preámbulo simplificado sin imágenes externas
+% para que compile en cualquier sistema con LaTeX estándar.
+%
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{array}
+
+% Marcado de la opción correcta (modo profesor por defecto)
+\newcommand{\correcta}[1]{\textbf{#1}}
+
+% \pregunta[N] = \item con needspace
+\newcommand{\pregunta}[1][10]{\needspace{#1\baselineskip}\item}
+
+% Grid 2x2 para 4 opciones
+\newcommand{\opcionesGrid}[5]{%
+  \par\smallskip
+  \setlength{\tabcolsep}{4pt}%
+  \renewcommand{\arraystretch}{1.3}%
+  \noindent\begin{tabular}{@{}>{\bfseries}r @{\ } m{#1} @{\hspace{1.5em}} >{\bfseries}r @{\ } m{#1}@{}}
+    a) & #2 & b) & #3 \\[8pt]
+    c) & #4 & d) & #5 \\
+  \end{tabular}\par\smallskip
+}
+
+\title{Examen de Matemáticas Básicas}
+\author{Versión A}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\noindent\textbf{Instrucciones:} cada pregunta tiene una única respuesta correcta. Tiempo estimado: 45 minutos.
+
+\vspace{1em}
+
+\begin{enumerate}[leftmargin=*, itemsep=0.8ex, parsep=0pt, topsep=0.5ex]
+
+\pregunta ¿Cuál es el resultado de $3 + 4 \times 2$?
+  \begin{enumerate}[label=\alph*)]
+    \item 14
+    \item \correcta{11}
+    \item 10
+    \item 9
+  \end{enumerate}
+
+\pregunta ¿Qué número sigue en la secuencia 2, 4, 8, 16, ...?
+  \begin{enumerate}[label=\alph*)]
+    \item 24
+    \item 30
+    \item \correcta{32}
+    \item 64
+  \end{enumerate}
+
+\pregunta Si $x + 5 = 12$, ¿cuál es el valor de $x$?
+  \begin{enumerate}[label=\alph*)]
+    \item 5
+    \item 6
+    \item \correcta{7}
+    \item 17
+  \end{enumerate}
+
+\pregunta ¿Cuál es el perímetro de un cuadrado de lado 5 cm?
+  \begin{enumerate}[label=\alph*)]
+    \item 10 cm
+    \item 15 cm
+    \item \correcta{20 cm}
+    \item 25 cm
+  \end{enumerate}
+
+\pregunta ¿Cuánto es el 15\% de 200?
+  \begin{enumerate}[label=\alph*)]
+    \item 15
+    \item 25
+    \item \correcta{30}
+    \item 45
+  \end{enumerate}
+
+\pregunta[14] Considere un círculo de radio 3 cm. Tomando $\pi \approx 3{,}14$, ¿cuál es su área aproximada?
+  \begin{enumerate}[label=\alph*)]
+    \item 9{,}42 cm$^2$
+    \item 18{,}84 cm$^2$
+    \item \correcta{28{,}26 cm$^2$}
+    \item 36{,}00 cm$^2$
+  \end{enumerate}
+
+\pregunta La fracción $\frac{6}{8}$ es equivalente a:
+  \begin{enumerate}[label=\alph*)]
+    \item $\frac{1}{2}$
+    \item \correcta{$\frac{3}{4}$}
+    \item $\frac{2}{3}$
+    \item $\frac{4}{5}$
+  \end{enumerate}
+
+\pregunta ¿Cuál de las siguientes representaciones corresponde a un hexágono regular?
+  \opcionesGrid{0.30\textwidth}
+    {Polígono de 5 lados}
+    {Polígono de 7 lados}
+    {\correcta{Polígono de 6 lados iguales}}
+    {Polígono de 8 lados}
+
+\pregunta La suma de los ángulos internos de un triángulo es:
+  \begin{enumerate}[label=\alph*)]
+    \item 90 grados
+    \item \correcta{180 grados}
+    \item 270 grados
+    \item 360 grados
+  \end{enumerate}
+
+\pregunta ¿Cuál es el valor de $2^3$?
+  \begin{enumerate}[label=\alph*)]
+    \item 5
+    \item 6
+    \item \correcta{8}
+    \item 9
+  \end{enumerate}
+
+\pregunta Si un libro cuesta 12\,€ y tiene un descuento del 25\%, ¿cuál es el precio final?
+  \begin{enumerate}[label=\alph*)]
+    \item 6\,€
+    \item 8\,€
+    \item \correcta{9\,€}
+    \item 10\,€
+  \end{enumerate}
+
+\pregunta La raíz cuadrada de 144 es:
+  \begin{enumerate}[label=\alph*)]
+    \item 10
+    \item 11
+    \item \correcta{12}
+    \item 14
+  \end{enumerate}
+
+\pregunta ¿Cuál es el resultado de $\frac{1}{2} + \frac{1}{3}$?
+  \begin{enumerate}[label=\alph*)]
+    \item $\frac{2}{5}$
+    \item $\frac{1}{6}$
+    \item \correcta{$\frac{5}{6}$}
+    \item $\frac{2}{3}$
+  \end{enumerate}
+
+\pregunta ¿Cuál de los siguientes números es divisible por 3?
+  \opcionesGrid{0.30\textwidth}
+    {16}
+    {\correcta{27}}
+    {28}
+    {31}
+
+\pregunta La pendiente de la recta $y = 2x + 5$ es:
+  \begin{enumerate}[label=\alph*)]
+    \item 5
+    \item \correcta{2}
+    \item 1
+    \item 0
+  \end{enumerate}
+
+\end{enumerate}
+
+\end{document}

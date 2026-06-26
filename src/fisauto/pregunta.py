@@ -7,7 +7,7 @@ from fisauto.opcion import Opcion
 FormatoOpciones = Literal["lista", "grid"]
 
 
-@dataclass
+@dataclass(frozen=True)
 class Pregunta:
 
     enunciado: str

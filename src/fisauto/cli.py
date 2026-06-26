@@ -1,0 +1,143 @@
+"""Interfaz de línea de comandos de fisauto.
+
+Capa de aplicación. Orquesta el flujo de uso:
+  1. Lee argumentos desde la línea de comandos.
+  2. Carga el .tex de entrada con parsear.
+  3. Genera N modelos llamando a barajar con subsemilla seed+i.
+  4. Escribe cada modelo al disco.
+
+No contiene lógica de dominio: solo conecta el dominio con el sistema operativo.
+
+Uso típico:
+    python -m fisauto --input examen.tex --output-dir out --n-models 4 --seed 42
+
+Opciones:
+    --input       Archivo .tex de entrada (obligatorio).
+    --output-dir  Carpeta de salida. Se crea si no existe. Por defecto: ./out.
+    --n-models    Número de modelos a generar. Por defecto: 4.
+    --seed        Semilla base. Cada modelo i usa seed + i. Por defecto: 0.
+    --prefix      Prefijo del nombre de archivo de cada modelo. Por defecto: "modelo".
+    --adaptacion  Adaptación a aplicar (baja_vision, dislexia, tdah, dificultad_cognitiva).
+                  Opcional. Si no se indica, los modelos se generan sin adaptación.
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+from fisauto.barajar import barajar
+from fisauto.parser import parsear
+
+
+ADAPTACIONES_VALIDAS = ("baja_vision", "dislexia", "tdah", "dificultad_cognitiva")
+
+
+def _construir_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="fisauto",
+        description=(
+            "Genera modelos aleatorios de examen reproducibles a partir de un .tex "
+            "de referencia, con soporte opcional para adaptaciones a necesidades especiales."
+        ),
+    )
+    parser.add_argument(
+        "--input",
+        required=True,
+        type=Path,
+        help="Archivo .tex de entrada (obligatorio).",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("out"),
+        help="Carpeta de salida. Se crea si no existe. Por defecto: ./out",
+    )
+    parser.add_argument(
+        "--n-models",
+        type=int,
+        default=4,
+        help="Número de modelos a generar. Por defecto: 4.",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=0,
+        help="Semilla base. Cada modelo i usa seed + i. Por defecto: 0.",
+    )
+    parser.add_argument(
+        "--prefix",
+        type=str,
+        default="modelo",
+        help='Prefijo del nombre de archivo de cada modelo. Por defecto: "modelo".',
+    )
+    parser.add_argument(
+        "--adaptacion",
+        type=str,
+        choices=ADAPTACIONES_VALIDAS,
+        default=None,
+        help=(
+            "Adaptación a aplicar a todos los modelos generados. "
+            "Si no se indica, los modelos no se adaptan."
+        ),
+    )
+    return parser
+
+
+def _validar_args(args: argparse.Namespace) -> None:
+    if not args.input.exists():
+        raise FileNotFoundError(f"No existe el archivo de entrada: {args.input}")
+    if not args.input.is_file():
+        raise ValueError(f"La ruta de entrada no es un fichero: {args.input}")
+    if args.n_models <= 0:
+        raise ValueError(f"--n-models debe ser >= 1 (recibido: {args.n_models})")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = _construir_parser()
+    args = parser.parse_args(argv)
+
+    try:
+        _validar_args(args)
+    except (FileNotFoundError, ValueError) as e:
+        print(f"Error de argumentos: {e}", file=sys.stderr)
+        return 1
+
+    # 1. Parsear el examen original
+    try:
+        examen_original = parsear(args.input)
+    except ValueError as e:
+        print(f"Error al parsear {args.input}: {e}", file=sys.stderr)
+        return 1
+
+    # 2. Crear carpeta de salida si no existe
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+
+    # 3. Generar y escribir los N modelos
+    print(f"Generando {args.n_models} modelos de {args.input.name}...")
+    print(f"  Semilla base: {args.seed}")
+    print(f"  Carpeta de salida: {args.output_dir}")
+    if args.adaptacion:
+        print(f"  Adaptación: {args.adaptacion}")
+        print("  (NOTA: la aplicación de adaptaciones aún no está implementada)")
+    print()
+
+    for i in range(args.n_models):
+        semilla_modelo = args.seed + i
+        modelo = barajar(examen_original, seed=semilla_modelo)
+
+        # TODO: aplicar adaptación aquí cuando esté implementado el módulo.
+        # if args.adaptacion:
+        #     modelo = aplicar_adaptacion(modelo, args.adaptacion)
+
+        nombre_archivo = f"{args.prefix}_{i}.tex"
+        ruta_salida = args.output_dir / nombre_archivo
+        ruta_salida.write_text(modelo.to_latex(), encoding="utf-8")
+        print(f"  {nombre_archivo} (seed={semilla_modelo})")
+
+    print()
+    print(f"Listo. {args.n_models} modelos escritos en {args.output_dir}.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
