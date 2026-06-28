@@ -27,9 +27,17 @@ from pathlib import Path
 
 from fisauto.barajar import barajar
 from fisauto.parser import parsear
+from fisauto.adaptaciones import baja_vision, dislexia, tdah, dificultad_cognitiva
 
 
 ADAPTACIONES_VALIDAS = ("baja_vision", "dislexia", "tdah", "dificultad_cognitiva")
+
+ADAPTACIONES = {
+    "baja_vision": baja_vision.adaptar,
+    "dislexia": dislexia.adaptar,
+    "tdah": tdah.adaptar,
+    "dificultad_cognitiva": dificultad_cognitiva.adaptar,
+}
 
 
 def _construir_parser() -> argparse.ArgumentParser:
@@ -118,16 +126,14 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  Carpeta de salida: {args.output_dir}")
     if args.adaptacion:
         print(f"  Adaptación: {args.adaptacion}")
-        print("  (NOTA: la aplicación de adaptaciones aún no está implementada)")
     print()
 
     for i in range(args.n_models):
         semilla_modelo = args.seed + i
         modelo = barajar(examen_original, seed=semilla_modelo)
 
-        # TODO: aplicar adaptación aquí cuando esté implementado el módulo.
-        # if args.adaptacion:
-        #     modelo = aplicar_adaptacion(modelo, args.adaptacion)
+        if args.adaptacion:
+            modelo = ADAPTACIONES[args.adaptacion](modelo)
 
         nombre_archivo = f"{args.prefix}_{i}.tex"
         ruta_salida = args.output_dir / nombre_archivo
