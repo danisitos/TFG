@@ -1,3 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fisauto"
+version = "0.1.0"
+description = "Generador aleatorio de modelos de examen tipo test desde LaTeX, con adaptaciones a necesidades especiales."
+requires-python = ">=3.10"
+authors = [{ name = "Daniel" }]
+
+[project.optional-dependencies]
+# Dependencias para el modo LLM real. Sin esto, el cliente usa
+# automáticamente el modo simulación. Se incluyen las SDKs de los dos
+# proveedores soportados; basta con que UNA de las dos esté instalada
+# para que el modo real funcione.
+llm = ["groq>=0.4", "google-genai>=0.3"]
+# Dependencias de desarrollo (tests y formateo).
+dev = ["pytest>=7", "black>=24"]
+
+[project.scripts]
+# Permite ejecutar `fisauto ...` directamente como un comando del sistema.
+fisauto = "fisauto.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]

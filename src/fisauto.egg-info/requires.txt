@@ -1,0 +1,7 @@
+
+[dev]
+pytest>=7
+black>=24
+
+[llm]
+google-generativeai>=0.5

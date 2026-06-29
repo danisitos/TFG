@@ -135,7 +135,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.adaptacion:
             modelo = ADAPTACIONES[args.adaptacion](modelo)
 
-        nombre_archivo = f"{args.prefix}_{i}.tex"
+        nombre_archivo = f"{args.prefix}_{i}_seed{semilla_modelo}.tex"
         ruta_salida = args.output_dir / nombre_archivo
         ruta_salida.write_text(modelo.to_latex(), encoding="utf-8")
         print(f"  {nombre_archivo} (seed={semilla_modelo})")
