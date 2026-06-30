@@ -9,7 +9,7 @@ Capa de aplicación. Orquesta el flujo de uso:
 No contiene lógica de dominio: solo conecta el dominio con el sistema operativo.
 
 Uso típico:
-    python -m fisauto --input examen.tex --output-dir out --n-models 4 --seed 42
+    python -m fisauto --input examen.tex --output-dir out --n-models 4 --seed 42 --modo ambas
 
 Opciones:
     --input       Archivo .tex de entrada (obligatorio).
@@ -19,14 +19,20 @@ Opciones:
     --prefix      Prefijo del nombre de archivo de cada modelo. Por defecto: "modelo".
     --adaptacion  Adaptación a aplicar (baja_vision, dislexia, tdah, dificultad_cognitiva).
                   Opcional. Si no se indica, los modelos se generan sin adaptación.
+    --modo        Modo de renderizado de la opción correcta: 'profesor' (la correcta en negrita), 'alumno' (indistinguible), 'ambas' (genera ambas versiones de cada modelo). 
+                  Por defecto: profesor.
 """
 
 import argparse
+import csv
 import sys
+import time
+from datetime import datetime
 from pathlib import Path
 
 from fisauto.barajar import barajar
 from fisauto.parser import parsear
+from fisauto.modo import aplicar_modo
 from fisauto.adaptaciones import baja_vision, dislexia, tdah, dificultad_cognitiva
 
 
@@ -38,6 +44,49 @@ ADAPTACIONES = {
     "tdah": tdah.adaptar,
     "dificultad_cognitiva": dificultad_cognitiva.adaptar,
 }
+
+MODOS_VALIDOS = ("profesor", "alumno", "ambas")
+
+NOMBRE_HISTORIAL = "_historial.csv"
+COLUMNAS_HISTORIAL = [
+    "fecha",
+    "archivo_entrada",
+    "semilla_base",
+    "n_modelos",
+    "adaptacion",
+    "modo",
+    "archivos_generados",
+]
+
+
+def _registrar_ejecucion(
+    output_dir: Path,
+    input_path: Path,
+    seed: int,
+    n_models: int,
+    adaptacion: str | None,
+    modo: str,
+    archivos_generados: list[str],
+) -> Path:
+
+    historial = output_dir / NOMBRE_HISTORIAL
+    existe = historial.exists()
+    with historial.open("a", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        if not existe:
+            writer.writerow(COLUMNAS_HISTORIAL)
+        writer.writerow(
+            [
+                datetime.now().isoformat(timespec="seconds"),
+                input_path.name,
+                seed,
+                n_models,
+                adaptacion or "(ninguna)",
+                modo,
+                "; ".join(archivos_generados),
+            ]
+        )
+    return historial
 
 
 def _construir_parser() -> argparse.ArgumentParser:
@@ -69,8 +118,13 @@ def _construir_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--seed",
         type=int,
-        default=0,
-        help="Semilla base. Cada modelo i usa seed + i. Por defecto: 0.",
+        default=None,
+        help=(
+            "Semilla base. Cada modelo i usa seed + i. "
+            "Si no se indica, se genera automáticamente a partir del timestamp "
+            "(garantiza variedad entre ejecuciones sin riesgo de solapamiento). "
+            "Apunta la semilla mostrada si quieres reproducir el examen idéntico."
+        ),
     )
     parser.add_argument(
         "--prefix",
@@ -86,6 +140,19 @@ def _construir_parser() -> argparse.ArgumentParser:
         help=(
             "Adaptación a aplicar a todos los modelos generados. "
             "Si no se indica, los modelos no se adaptan."
+        ),
+    )
+    parser.add_argument(
+        "--modo",
+        type=str,
+        choices=MODOS_VALIDOS,
+        default="profesor",
+        help=(
+            "Modo de renderizado de la opción correcta: "
+            "'profesor' (la correcta en negrita), "
+            "'alumno' (indistinguible), "
+            "'ambas' (genera ambas versiones de cada modelo). "
+            "Por defecto: profesor."
         ),
     )
     return parser
@@ -120,14 +187,25 @@ def main(argv: list[str] | None = None) -> int:
     # 2. Crear carpeta de salida si no existe
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
-    # 3. Generar y escribir los N modelos
+    # 3. Resolver la semilla: si no se proporcionó, generar una a partir del
+    # timestamp actual. Marcamos el origen para informar al usuario.
+    semilla_autogenerada = args.seed is None
+    if semilla_autogenerada:
+        args.seed = int(time.time())
+
+    # 4. Generar y escribir los N modelos
     print(f"Generando {args.n_models} modelos de {args.input.name}...")
-    print(f"  Semilla base: {args.seed}")
+    if semilla_autogenerada:
+        print(f"  Semilla base: {args.seed}  (autogenerada — apúntala si quieres reproducir)")
+    else:
+        print(f"  Semilla base: {args.seed}")
     print(f"  Carpeta de salida: {args.output_dir}")
     if args.adaptacion:
         print(f"  Adaptación: {args.adaptacion}")
+    print(f"  Modo: {args.modo}")
     print()
 
+    archivos_generados: list[str] = []
     for i in range(args.n_models):
         semilla_modelo = args.seed + i
         modelo = barajar(examen_original, seed=semilla_modelo)
@@ -135,13 +213,33 @@ def main(argv: list[str] | None = None) -> int:
         if args.adaptacion:
             modelo = ADAPTACIONES[args.adaptacion](modelo)
 
-        nombre_archivo = f"{args.prefix}_{i}_seed{semilla_modelo}.tex"
-        ruta_salida = args.output_dir / nombre_archivo
-        ruta_salida.write_text(modelo.to_latex(), encoding="utf-8")
-        print(f"  {nombre_archivo} (seed={semilla_modelo})")
+        modos_a_generar = ["profesor", "alumno"] if args.modo == "ambas" else [args.modo]
+
+        for modo in modos_a_generar:
+            modelo_modo = aplicar_modo(modelo, modo)
+            if args.modo == "ambas":
+                nombre_archivo = f"{args.prefix}_{i}_seed{semilla_modelo}_{modo}.tex"
+            else:
+                nombre_archivo = f"{args.prefix}_{i}_seed{semilla_modelo}.tex"
+            ruta_salida = args.output_dir / nombre_archivo
+            ruta_salida.write_text(modelo_modo.to_latex(), encoding="utf-8")
+            archivos_generados.append(nombre_archivo)
+            print(f"  {nombre_archivo} (seed={semilla_modelo}, modo={modo})")
+
+    historial = _registrar_ejecucion(
+        output_dir=args.output_dir,
+        input_path=args.input,
+        seed=args.seed,
+        n_models=args.n_models,
+        adaptacion=args.adaptacion,
+        modo=args.modo,
+        archivos_generados=archivos_generados,
+    )
 
     print()
-    print(f"Listo. {args.n_models} modelos escritos en {args.output_dir}.")
+    print(f"Listo. {len(archivos_generados)} archivos escritos en {args.output_dir}.")
+    print(f"Para regenerar este examen exactamente igual, ejecuta con --seed {args.seed}.")
+    print(f"Historial actualizado: {historial}")
     return 0
 
 

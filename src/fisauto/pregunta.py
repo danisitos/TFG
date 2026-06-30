@@ -3,7 +3,6 @@ from typing import Literal
 
 from fisauto.opcion import Opcion
 
-# Los dos modos de renderizado de opciones que soporta la plantilla.
 FormatoOpciones = Literal["lista", "grid"]
 
 
