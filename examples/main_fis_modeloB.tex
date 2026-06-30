@@ -1,0 +1,246 @@
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+\newcommand{\impactfont}{\sffamily\bfseries}
+
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage[normalem]{ulem}
+
+\geometry{
+  a4paper,
+  top=5cm,
+  bottom=2.5cm,
+  left=2.5cm,
+  right=2.5cm,
+  headheight=110pt,
+  headsep=12pt
+}
+
+\definecolor{upmblue}{RGB}{183,200,214}
+\definecolor{upmgray}{RGB}{229,235,241}
+\definecolor{upmline}{gray}{0.55}
+\definecolor{upmnavy}{RGB}{31,73,125}
+
+\newcommand{\correcta}[1]{\textbf{#1}}
+
+\newcommand{\examtitle}{Examen de Fundamentos de Ingeniería del Software}
+\newcommand{\examdate}{14 de junio de 2026}
+\newcommand{\examduration}{60 minutos}
+\newcommand{\examversion}{B}
+\newcommand{\examnotesdate}{Lunes, 17 de junio de 2026}
+\newcommand{\examreviewdate}{Miércoles, 19 de junio de 2026, 16:00}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+\newcommand{\VersionBadge}[1]{%
+  \begin{tikzpicture}[baseline=(c.base)]
+    \node (c)[circle, draw=black, line width=1pt,
+              minimum size=1.55cm, inner sep=1pt, align=center]{%
+      \scriptsize Versión\\[-2pt]\LARGE\bfseries #1};
+  \end{tikzpicture}%
+}
+
+\newcommand{\ExamHeader}{%
+  \hspace*{-1.1cm}\raisebox{-0.30cm}{\VersionBadge{\examversion}}\hspace{8pt}%
+  \raisebox{-0.18cm}{\includegraphics[height=1.3cm]{image/logoescudoupm.png}}%
+  \hfill
+  \raisebox{-0.18cm}{\includegraphics[height=1.3cm]{image/etsisilogo.png}}\\[8pt]
+  \begin{minipage}[c]{\dimexpr\textwidth-4.9cm\relax}%
+    \raggedright
+    {\impactfont\large \examtitle}%
+  \end{minipage}%
+  \hfill
+  \colorbox{upmblue}{%
+    \parbox{4.2cm}{\raggedright\impactfont\small \examdate, Duración: \examduration}%
+  }\\[3pt]
+  {\color{upmline}\rule{\textwidth}{0.4pt}}%
+}
+
+\fancyhead[C]{\ExamHeader}
+\fancyfoot[R]{\thepage}
+
+\newcommand{\pregunta}[1][10]{\needspace{#1\baselineskip}\item}
+
+\newcommand{\opcionesGrid}[5]{%
+  \par\smallskip
+  \setlength{\tabcolsep}{4pt}%
+  \renewcommand{\arraystretch}{1.3}%
+  \noindent\begin{tabular}{@{}>{\bfseries}r @{\ } m{#1} @{\hspace{1.5em}} >{\bfseries}r @{\ } m{#1}@{}}
+    a) & #2 & b) & #3 \\[8pt]
+    c) & #4 & d) & #5 \\
+  \end{tabular}\par\smallskip
+}
+
+\begin{document}
+
+\thispagestyle{fancy}
+
+\noindent
+\colorbox{upmgray}{%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}\vspace{2pt}
+    \begin{tabular}{@{}l@{\hspace{1em}}l@{}}
+      \textbf{Publicación de notas:} & \examnotesdate \\
+      \textbf{Revisión:}             & \examreviewdate \\
+    \end{tabular}\vspace{2pt}
+  \end{minipage}%
+}
+
+\vspace{10pt}
+
+\begingroup
+\color{upmnavy}
+\noindent Es preciso identificarse mediante \textbf{apellidos y nombre}, así como el \textbf{carné de la UPM} (o en su defecto \textbf{DNI o pasaporte}). \textbf{Cualquier dispositivo electrónico, incluidos teléfonos móviles, debe estar apagado y guardado}. Es obligatorio entregar el examen, aunque no conteste a ninguna pregunta. No se puede salir del examen durante los primeros \textbf{20 minutos}. Este examen tiene una duración de \textbf{\examduration} y consta de \textbf{15 preguntas}. Existen diferentes versiones del examen. Cada pregunta solo tiene una respuesta correcta y todas las preguntas tienen la misma puntuación. Cada respuesta \textbf{correcta} suma \textbf{1 punto} y cada respuesta \textbf{incorrecta} resta \textbf{0,33 puntos}. Las respuestas en blanco no suman ni restan.
+
+\noindent La \textbf{\uline{RESPUESTA DEFINITIVA SE DEBE RELLENAR EN LA PLANTILLA DE RESPUESTAS.}} Solo se tendrán en cuenta las respuestas especificadas en la plantilla, no se tendrán en cuenta las anotaciones o contestaciones en el resto del examen.
+\endgroup
+
+\includegraphics[width=\textwidth]{image/InstruccionesExamen.png}
+
+\newpage
+
+\begin{enumerate}[leftmargin=*, itemsep=0.8ex, parsep=0pt, topsep=0.5ex]
+
+\pregunta En un diagrama de clases UML, la relación de \emph{generalización} se representa mediante:
+  \begin{enumerate}[label=\alph*)]
+    \item Una línea discontinua con flecha abierta hacia la superclase.
+    \item Un rombo relleno en el extremo de la superclase.
+    \item \correcta{Una línea continua con triángulo hueco apuntando a la superclase.}
+    \item Una línea continua con flecha cerrada apuntando a la subclase.
+  \end{enumerate}
+
+\pregunta Observando el siguiente diagrama de secuencia que modela el proceso de autenticación de un usuario en una aplicación web:
+  \begin{center}
+    \includegraphics[width=0.55\textwidth]{image/fisB_secuencia_login.png}
+  \end{center}
+  \begin{enumerate}[label=\alph*)]
+    \item El diagrama es correcto y cubre el flujo completo.
+    \item El diagrama es incorrecto porque falta el mensaje de retorno desde el servidor.
+    \item \correcta{El diagrama es incorrecto porque la barra de activación del controlador no termina antes de que el actor reciba la respuesta.}
+    \item Los diagramas de secuencia no permiten representar la autenticación.
+  \end{enumerate}
+
+\pregunta Acerca de las relaciones de \emph{composición} y \emph{agregación} entre clases, seleccione la afirmación correcta:
+  \begin{enumerate}[label=\alph*)]
+    \item Son sinónimos: ambos términos significan exactamente lo mismo en UML.
+    \item En la composición el todo y la parte tienen ciclos de vida independientes.
+    \item \correcta{En la composición la parte no puede existir sin el todo; en la agregación sí.}
+    \item La agregación se representa con un rombo relleno y la composición con uno hueco.
+  \end{enumerate}
+
+\pregunta Dado el siguiente diagrama de máquina de estados de un pedido en una tienda online:
+  \begin{center}
+    \includegraphics[width=0.55\textwidth]{image/fisB_estados_pedido.png}
+  \end{center}
+  \begin{enumerate}[label=\alph*)]
+    \item El diagrama es correcto en su totalidad.
+    \item Falta una transición desde ``Cancelado'' hacia ``Pendiente''.
+    \item \correcta{El estado ``Entregado'' debería ser final y no tiene transición hacia ningún otro estado válido.}
+    \item No se pueden modelar pedidos mediante máquinas de estados.
+  \end{enumerate}
+
+\pregunta[26] Una pequeña empresa de desarrollo software ha estado utilizando durante varios años el modelo en cascada para sus proyectos. Recientemente, sus clientes han comenzado a solicitar cambios frecuentes durante el desarrollo y a exigir entregas parciales del producto. La dirección está considerando migrar a una metodología ágil. En este contexto, ¿cuál de las siguientes afirmaciones describe mejor las implicaciones de dicho cambio?
+  \begin{enumerate}[label=\alph*)]
+    \item Las metodologías ágiles eliminan por completo la fase de análisis de requisitos.
+    \item \correcta{Las metodologías ágiles favorecen el desarrollo iterativo e incremental, permitiendo adaptar el producto a los cambios del cliente mediante entregas frecuentes.}
+    \item Migrar a una metodología ágil implica abandonar UML y cualquier modelado formal.
+    \item Las metodologías ágiles son siempre más rápidas y baratas que el modelo en cascada en cualquier contexto.
+  \end{enumerate}
+
+\pregunta Observe los siguientes cuatro diagramas de casos de uso. Indique cuál representa correctamente un sistema de biblioteca en el que el bibliotecario puede gestionar préstamos y los usuarios consultan el catálogo:
+  \opcionesGrid{0.30\textwidth}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/fisB_cu_a.jpg}}
+    {\correcta{\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/fisB_cu_b.jpg}}}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/fisB_cu_c.jpg}}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/fisB_cu_d.jpg}}
+
+\pregunta Un \emph{requisito no funcional} se caracteriza por:
+  \begin{enumerate}[label=\alph*)]
+    \item Describir una acción concreta que el sistema debe realizar.
+    \item Detallar una interacción específica entre un actor y el sistema.
+    \item \correcta{Describir cualidades del sistema como rendimiento, seguridad o usabilidad, en lugar de funcionalidades concretas.}
+    \item Ser un requisito que el cliente considera opcional.
+  \end{enumerate}
+
+\pregunta Observe el siguiente diagrama de actividad que representa el proceso de validación de una factura:
+  \begin{center}
+    \includegraphics[width=0.5\textwidth]{image/fisB_actividad_factura.png}
+  \end{center}
+  \begin{enumerate}[label=\alph*)]
+    \item El diagrama es correcto y representa adecuadamente todas las decisiones.
+    \item \correcta{El diagrama es incorrecto porque la barra de bifurcación abre dos flujos paralelos pero no existe una barra de sincronización antes del nodo final.}
+    \item Faltan al menos dos nodos de inicio.
+    \item Los diagramas de actividad no permiten representar decisiones.
+  \end{enumerate}
+
+\pregunta De los siguientes patrones, indique cuál es un \emph{patrón creacional} según la clasificación de la banda de los cuatro (GoF):
+  \opcionesGrid{0.35\textwidth}
+    {Observer}
+    {Decorator}
+    {\correcta{Factory Method}}
+    {Strategy}
+
+\pregunta Observe los siguientes cuatro diagramas de clases que pretenden modelar la relación entre un \texttt{Empleado} y su \texttt{Departamento} sabiendo que un empleado pertenece exclusivamente a un único departamento durante toda su vida laboral. Indique cuál es el más correcto:
+  \opcionesGrid{0.30\textwidth}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/fisB_clase_a.jpg}}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/fisB_clase_b.jpg}}
+    {\correcta{\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/fisB_clase_c.jpg}}}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/fisB_clase_d.jpg}}
+
+\pregunta En el contexto del diseño software, la \emph{cohesión} de un módulo se refiere a:
+  \begin{enumerate}[label=\alph*)]
+    \item El número de módulos con los que se relaciona.
+    \item La cantidad de líneas de código que contiene.
+    \item \correcta{El grado en que las responsabilidades del módulo están relacionadas entre sí y orientadas a un propósito único.}
+    \item El nivel de detalle de la documentación.
+  \end{enumerate}
+
+\pregunta Sobre el siguiente diagrama de despliegue:
+  \begin{center}
+    \includegraphics[width=0.55\textwidth]{image/fisB_despliegue.png}
+  \end{center}
+  \begin{enumerate}[label=\alph*)]
+    \item El diagrama es incorrecto porque los nodos no pueden contener artefactos.
+    \item \correcta{El diagrama es correcto: muestra los nodos de hardware como cubos 3D, los artefactos desplegados dentro de cada nodo y las comunicaciones mediante líneas continuas.}
+    \item Los diagramas de despliegue no forman parte de UML.
+    \item Faltan los actores que interactúan con el sistema.
+  \end{enumerate}
+
+\pregunta La principal ventaja del \emph{modelo en cascada} frente a los modelos iterativos es:
+  \begin{enumerate}[label=\alph*)]
+    \item Su facilidad para integrar cambios tardíos en los requisitos.
+    \item Su capacidad de generar entregas parciales tempranas para validación.
+    \item \correcta{Su simplicidad y la claridad documental, lo que lo hace adecuado para proyectos con requisitos muy estables y bien conocidos.}
+    \item Su capacidad de adaptarse a entornos con alta incertidumbre.
+  \end{enumerate}
+
+\pregunta En un diagrama de clases UML, una multiplicidad de la forma \texttt{1..*} en el extremo de una asociación indica que:
+  \begin{enumerate}[label=\alph*)]
+    \item Hay exactamente una instancia asociada.
+    \item Puede haber cero o más instancias asociadas.
+    \item \correcta{Hay al menos una instancia asociada y no existe límite superior.}
+    \item Hay como máximo una instancia asociada.
+  \end{enumerate}
+
+\pregunta En el marco de trabajo Scrum, el \emph{Product Backlog} se define como:
+  \begin{enumerate}[label=\alph*)]
+    \item El subconjunto de tareas comprometidas para el sprint en curso.
+    \item Un registro técnico de los errores detectados en producción.
+    \item \correcta{Una lista priorizada y dinámica de todo el trabajo conocido pendiente para el producto, gestionada por el Product Owner.}
+    \item El documento estático con todos los requisitos del proyecto definidos al inicio.
+  \end{enumerate}
+
+\end{enumerate}
+
+\end{document}

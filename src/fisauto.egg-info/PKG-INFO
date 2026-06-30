@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: fisauto
+Version: 0.1.0
+Summary: Generador aleatorio de modelos de examen tipo test desde LaTeX, con adaptaciones a necesidades especiales.
+Author: Daniel
+Requires-Python: >=3.10
+Provides-Extra: llm
+Requires-Dist: groq>=0.4; extra == "llm"
+Requires-Dist: google-genai>=0.3; extra == "llm"
+Provides-Extra: dev
+Requires-Dist: pytest>=7; extra == "dev"
+Requires-Dist: black>=24; extra == "dev"

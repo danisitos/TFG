@@ -1,0 +1,246 @@
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+\newcommand{\impactfont}{\sffamily\bfseries}
+
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage[normalem]{ulem}
+
+\geometry{
+  a4paper,
+  top=5cm,
+  bottom=2.5cm,
+  left=2.5cm,
+  right=2.5cm,
+  headheight=110pt,
+  headsep=12pt
+}
+
+\definecolor{upmblue}{RGB}{183,200,214}
+\definecolor{upmgray}{RGB}{229,235,241}
+\definecolor{upmline}{gray}{0.55}
+\definecolor{upmnavy}{RGB}{31,73,125}
+
+\newcommand{\correcta}[1]{\textbf{#1}}
+
+\newcommand{\examtitle}{Examen de Fundamentos de Ingeniería del Software}
+\newcommand{\examdate}{14 de junio de 2026}
+\newcommand{\examduration}{60 minutos}
+\newcommand{\examversion}{D}
+\newcommand{\examnotesdate}{Lunes, 17 de junio de 2026}
+\newcommand{\examreviewdate}{Miércoles, 19 de junio de 2026, 16:00}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+\newcommand{\VersionBadge}[1]{%
+  \begin{tikzpicture}[baseline=(c.base)]
+    \node (c)[circle, draw=black, line width=1pt,
+              minimum size=1.55cm, inner sep=1pt, align=center]{%
+      \scriptsize Versión\\[-2pt]\LARGE\bfseries #1};
+  \end{tikzpicture}%
+}
+
+\newcommand{\ExamHeader}{%
+  \hspace*{-1.1cm}\raisebox{-0.30cm}{\VersionBadge{\examversion}}\hspace{8pt}%
+  \raisebox{-0.18cm}{\includegraphics[height=1.3cm]{image/logoescudoupm.png}}%
+  \hfill
+  \raisebox{-0.18cm}{\includegraphics[height=1.3cm]{image/etsisilogo.png}}\\[8pt]
+  \begin{minipage}[c]{\dimexpr\textwidth-4.9cm\relax}%
+    \raggedright
+    {\impactfont\large \examtitle}%
+  \end{minipage}%
+  \hfill
+  \colorbox{upmblue}{%
+    \parbox{4.2cm}{\raggedright\impactfont\small \examdate, Duración: \examduration}%
+  }\\[3pt]
+  {\color{upmline}\rule{\textwidth}{0.4pt}}%
+}
+
+\fancyhead[C]{\ExamHeader}
+\fancyfoot[R]{\thepage}
+
+\newcommand{\pregunta}[1][10]{\needspace{#1\baselineskip}\item}
+
+\newcommand{\opcionesGrid}[5]{%
+  \par\smallskip
+  \setlength{\tabcolsep}{4pt}%
+  \renewcommand{\arraystretch}{1.3}%
+  \noindent\begin{tabular}{@{}>{\bfseries}r @{\ } m{#1} @{\hspace{1.5em}} >{\bfseries}r @{\ } m{#1}@{}}
+    a) & #2 & b) & #3 \\[8pt]
+    c) & #4 & d) & #5 \\
+  \end{tabular}\par\smallskip
+}
+
+\begin{document}
+
+\thispagestyle{fancy}
+
+\noindent
+\colorbox{upmgray}{%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}\vspace{2pt}
+    \begin{tabular}{@{}l@{\hspace{1em}}l@{}}
+      \textbf{Publicación de notas:} & \examnotesdate \\
+      \textbf{Revisión:}             & \examreviewdate \\
+    \end{tabular}\vspace{2pt}
+  \end{minipage}%
+}
+
+\vspace{10pt}
+
+\begingroup
+\color{upmnavy}
+\noindent Es preciso identificarse mediante \textbf{apellidos y nombre}, así como el \textbf{carné de la UPM} (o en su defecto \textbf{DNI o pasaporte}). \textbf{Cualquier dispositivo electrónico, incluidos teléfonos móviles, debe estar apagado y guardado}. Es obligatorio entregar el examen, aunque no conteste a ninguna pregunta. No se puede salir del examen durante los primeros \textbf{20 minutos}. Este examen tiene una duración de \textbf{\examduration} y consta de \textbf{15 preguntas}. Existen diferentes versiones del examen. Cada pregunta solo tiene una respuesta correcta y todas las preguntas tienen la misma puntuación. Cada respuesta \textbf{correcta} suma \textbf{1 punto} y cada respuesta \textbf{incorrecta} resta \textbf{0,33 puntos}. Las respuestas en blanco no suman ni restan.
+
+\noindent La \textbf{\uline{RESPUESTA DEFINITIVA SE DEBE RELLENAR EN LA PLANTILLA DE RESPUESTAS.}} Solo se tendrán en cuenta las respuestas especificadas en la plantilla, no se tendrán en cuenta las anotaciones o contestaciones en el resto del examen.
+\endgroup
+
+\includegraphics[width=\textwidth]{image/InstruccionesExamen.png}
+
+\newpage
+
+\begin{enumerate}[leftmargin=*, itemsep=0.8ex, parsep=0pt, topsep=0.5ex]
+
+\pregunta Un \emph{diagrama de despliegue} en UML se utiliza fundamentalmente para representar:
+  \begin{enumerate}[label=\alph*)]
+    \item Las interacciones temporales entre objetos software.
+    \item Los flujos de información durante la ejecución.
+    \item \correcta{La configuración física del sistema: los nodos hardware y los artefactos software que se despliegan en cada uno de ellos.}
+    \item El conjunto de requisitos no funcionales del sistema.
+  \end{enumerate}
+
+\pregunta Observe el siguiente diagrama de arquitectura cliente-servidor con tres capas:
+  \begin{center}
+    \includegraphics[width=0.55\textwidth]{image/fisD_arquitectura_3capas.png}
+  \end{center}
+  \begin{enumerate}[label=\alph*)]
+    \item Es incorrecto porque mezcla cliente y servidor en el mismo nodo.
+    \item \correcta{Es correcto: separa presentación, lógica de negocio y persistencia en capas independientes, comunicándose mediante interfaces bien definidas.}
+    \item Es incorrecto porque la capa de presentación debería acceder directamente a la base de datos.
+    \item Las arquitecturas en tres capas no se utilizan en sistemas web modernos.
+  \end{enumerate}
+
+\pregunta En el contexto de la ingeniería de requisitos, los \emph{stakeholders} son:
+  \begin{enumerate}[label=\alph*)]
+    \item Exclusivamente los usuarios finales del sistema.
+    \item Exclusivamente el cliente que paga el desarrollo.
+    \item \correcta{Cualquier persona u organización que se vea afectada por el sistema o que pueda influir en él (usuarios, clientes, reguladores, equipo de desarrollo, etc.).}
+    \item Únicamente los miembros del equipo de desarrollo.
+  \end{enumerate}
+
+\pregunta Observe el siguiente diagrama de objetos:
+  \begin{center}
+    \includegraphics[width=0.5\textwidth]{image/fisD_objetos_instancias.png}
+  \end{center}
+  \begin{enumerate}[label=\alph*)]
+    \item El diagrama es incorrecto: los diagramas de objetos no existen en UML.
+    \item Es correcto, pero solo si todas las instancias pertenecen a la misma clase.
+    \item \correcta{Es correcto: representa instancias concretas (objetos) de las clases del diagrama de clases en un momento determinado, con sus valores de atributos y enlaces entre ellos.}
+    \item Es incorrecto porque debería incluir los métodos, no los valores de atributos.
+  \end{enumerate}
+
+\pregunta[26] Un equipo de desarrollo lleva varios años utilizando Scrum con éxito en proyectos con sprints fijos de dos semanas. Recientemente ha incorporado nuevas líneas de soporte y mantenimiento con flujos de trabajo más continuos y prioridades cambiantes a corto plazo. ¿Cuál de las siguientes afirmaciones describe mejor la utilidad de combinar Scrum con Kanban en este escenario?
+  \begin{enumerate}[label=\alph*)]
+    \item Scrum y Kanban son metodologías excluyentes y nunca pueden combinarse.
+    \item Kanban es siempre superior a Scrum y debe sustituirlo completamente.
+    \item \correcta{Combinar ambos enfoques (a veces denominado Scrumban) permite mantener la cadencia y los rituales de Scrum para el desarrollo planificado y aplicar el flujo continuo de Kanban en las tareas de soporte, mejorando la respuesta ante prioridades cambiantes.}
+    \item Kanban solo se aplica en fábricas y no es válido para software.
+  \end{enumerate}
+
+\pregunta Observe los siguientes cuatro diagramas de clases que pretenden modelar la relación entre \texttt{Coche} y \texttt{Motor} (un coche tiene exactamente un motor y el motor no puede existir sin el coche). Indique cuál es el correcto:
+  \opcionesGrid{0.30\textwidth}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/fisD_clase_a.jpg}}
+    {\correcta{\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/fisD_clase_b.jpg}}}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/fisD_clase_c.jpg}}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/fisD_clase_d.jpg}}
+
+\pregunta La \emph{trazabilidad de requisitos} consiste en:
+  \begin{enumerate}[label=\alph*)]
+    \item Asignar prioridad a cada requisito mediante MoSCoW.
+    \item Estimar el esfuerzo necesario para implementar cada requisito.
+    \item \correcta{Mantener vínculos explícitos entre cada requisito y los artefactos derivados (diseño, código, pruebas) para poder seguir su evolución y verificar su cumplimiento.}
+    \item Documentar los requisitos en un sistema de control de versiones.
+  \end{enumerate}
+
+\pregunta En el siguiente diagrama de tiempo de un sistema de control de tráfico aéreo:
+  \begin{center}
+    \includegraphics[width=0.55\textwidth]{image/fisD_diagrama_tiempo.png}
+  \end{center}
+  \begin{enumerate}[label=\alph*)]
+    \item Los diagramas de tiempo no forman parte de UML 2.
+    \item Es incorrecto porque las líneas de vida no pueden cruzarse.
+    \item \correcta{Es correcto: representa la evolución temporal de los estados de varios objetos en paralelo, lo que resulta muy útil para sistemas de tiempo real.}
+    \item Solo es válido para representar un único objeto a la vez.
+  \end{enumerate}
+
+\pregunta Indique cuál de las siguientes afirmaciones describe correctamente el principio SOLID conocido como \emph{Principio de Responsabilidad Única} (Single Responsibility Principle, SRP):
+  \opcionesGrid{0.40\textwidth}
+    {Una clase debe estar abierta a extensión y cerrada a modificación.}
+    {\correcta{Una clase debe tener una única razón para cambiar.}}
+    {Una clase derivada debe ser sustituible por su clase base.}
+    {Los clientes no deberían depender de interfaces que no usan.}
+
+\pregunta Observe los siguientes cuatro estilos arquitectónicos. Identifique cuál corresponde a una arquitectura \emph{de microservicios}:
+  \opcionesGrid{0.30\textwidth}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/fisD_arq_a.jpg}}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/fisD_arq_b.jpg}}
+    {\correcta{\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/fisD_arq_c.jpg}}}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/fisD_arq_d.jpg}}
+
+\pregunta La práctica de \emph{Integración Continua} (Continuous Integration) consiste en:
+  \begin{enumerate}[label=\alph*)]
+    \item Desplegar manualmente a producción al final de cada sprint.
+    \item Integrar el código solo durante la fase final del proyecto.
+    \item \correcta{Integrar frecuentemente el trabajo de todos los desarrolladores en una rama común, ejecutando una construcción y un conjunto de pruebas automatizadas en cada integración para detectar errores cuanto antes.}
+    \item Documentar manualmente los cambios al terminar cada funcionalidad.
+  \end{enumerate}
+
+\pregunta Sobre el siguiente diagrama BPMN que modela un proceso de aprobación de solicitudes:
+  \begin{center}
+    \includegraphics[width=0.55\textwidth]{image/fisD_bpmn_aprobacion.png}
+  \end{center}
+  \begin{enumerate}[label=\alph*)]
+    \item Es correcto porque las pasarelas exclusivas pueden tener varias salidas activas a la vez.
+    \item BPMN no es un estándar reconocido en la industria.
+    \item \correcta{Es correcto: la pasarela exclusiva (rombo) toma una única ruta en función de la condición evaluada, y las tareas se representan como rectángulos con bordes redondeados.}
+    \item Es incorrecto porque el evento de inicio debería ser un círculo doble.
+  \end{enumerate}
+
+\pregunta En Scrum, el \emph{Sprint Backlog} es:
+  \begin{enumerate}[label=\alph*)]
+    \item La lista completa de requisitos del producto durante todo su ciclo de vida.
+    \item El registro de defectos detectados durante el sprint.
+    \item \correcta{El subconjunto de elementos del Product Backlog seleccionados para un sprint concreto, junto con el plan para entregarlos.}
+    \item Un documento estático que solo se modifica al inicio del proyecto.
+  \end{enumerate}
+
+\pregunta En el contexto de las pruebas software, la \emph{cobertura de código} (code coverage) mide:
+  \begin{enumerate}[label=\alph*)]
+    \item La cantidad total de pruebas escritas para el proyecto.
+    \item El número de defectos detectados durante las pruebas.
+    \item \correcta{El porcentaje de líneas, ramas o condiciones del código fuente que se ejecutan al menos una vez al lanzar la suite de pruebas.}
+    \item El tiempo medio que tarda la suite de pruebas en ejecutarse.
+  \end{enumerate}
+
+\pregunta La \emph{refactorización} (refactoring) en ingeniería del software se define como:
+  \begin{enumerate}[label=\alph*)]
+    \item Añadir nuevas funcionalidades al sistema.
+    \item Reescribir el sistema desde cero con tecnologías más modernas.
+    \item \correcta{Modificar la estructura interna del código sin alterar su comportamiento observable, con el objetivo de mejorar su legibilidad, mantenibilidad o rendimiento.}
+    \item Corregir defectos detectados por los usuarios finales.
+  \end{enumerate}
+
+\end{enumerate}
+
+\end{document}

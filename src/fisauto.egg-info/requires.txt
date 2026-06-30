@@ -1,0 +1,8 @@
+
+[dev]
+pytest>=7
+black>=24
+
+[llm]
+groq>=0.4
+google-genai>=0.3
