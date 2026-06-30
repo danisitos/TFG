@@ -1,7 +1,7 @@
+from fisauto.barajar import barajar
+from fisauto.examen import Examen
 from fisauto.opcion import Opcion
 from fisauto.pregunta import Pregunta
-from fisauto.examen import Examen
-from fisauto.barajar import barajar
 
 
 def _examen_dummy() -> Examen:
@@ -83,3 +83,24 @@ def test_barajar_preserva_correctas():
         for p in modelo.preguntas
     }
     assert correctas_originales == correctas_modelo
+
+
+def test_barajar_es_reproducible_byte_a_byte():
+    examen = _examen_dummy()
+    a = barajar(examen, seed=99).to_latex()
+    b = barajar(examen, seed=99).to_latex()
+    assert a == b
+
+
+def test_barajar_cubre_todas_las_opciones_de_una_pregunta():
+    examen = _examen_dummy()
+    resultado = barajar(examen, seed=42)
+    for p_orig in examen.preguntas:
+        p_correspondiente = next(
+            p for p in resultado.preguntas if p.enunciado == p_orig.enunciado
+        )
+        opciones_orig = {(o.contenido, o.es_correcta) for o in p_orig.opciones}
+        opciones_baraj = {
+            (o.contenido, o.es_correcta) for o in p_correspondiente.opciones
+        }
+        assert opciones_orig == opciones_baraj

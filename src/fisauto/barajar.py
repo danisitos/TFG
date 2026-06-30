@@ -7,11 +7,8 @@ from fisauto.pregunta import Pregunta
 
 
 def barajar(examen: Examen, seed: int) -> Examen:
-    # Generador LOCAL: no toca el estado global del módulo random.
     rng = random.Random(seed)
 
-    #rng.sample (no rng.shuffle) para no mutar la lista original.
-    #dataclasses.replace crea una copia con los campos indicados modificados
     preguntas_con_opciones_barajadas = []
     for p in examen.preguntas:
         opciones_barajadas = rng.sample(p.opciones, k=len(p.opciones))
