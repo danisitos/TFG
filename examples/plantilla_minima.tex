@@ -1,0 +1,56 @@
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{needspace}
+\usepackage{array}
+
+\geometry{a4paper, top=3cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+
+\newcommand{\correcta}[1]{\textbf{#1}}
+
+\newcommand{\pregunta}[1][10]{\needspace{#1\baselineskip}\item}
+
+\newcommand{\opcionesGrid}[5]{%
+  \par\smallskip
+  \setlength{\tabcolsep}{4pt}%
+  \renewcommand{\arraystretch}{1.3}%
+  \noindent\begin{tabular}{@{}>{\bfseries}r @{\ } m{#1} @{\hspace{1.5em}} >{\bfseries}r @{\ } m{#1}@{}}
+    a) & #2 & b) & #3 \\[8pt]
+    c) & #4 & d) & #5 \\
+  \end{tabular}\par\smallskip
+}
+
+\begin{document}
+
+\begin{center}
+  \Large Examen tipo test
+\end{center}
+
+\begin{enumerate}[leftmargin=*, itemsep=0.8ex, parsep=0pt, topsep=0.5ex]
+
+\pregunta ¿Cuál es el resultado de $2 + 2$?
+  \begin{enumerate}[label=\alph*)]
+    \item 3
+    \item \correcta{4}
+    \item 5
+    \item 6
+  \end{enumerate}
+
+\pregunta[14] ¿Cuál es la capital de Francia?
+  \begin{enumerate}[label=\alph*)]
+    \item Berlín
+    \item \correcta{París}
+    \item Roma
+    \item Madrid
+  \end{enumerate}
+
+\end{enumerate}
+
+\end{document}

@@ -388,6 +388,53 @@ def test_cli_modo_ambas_genera_dos_archivos_por_modelo(tmp_path: Path):
     assert len(alumno_files) == 2
 
 
+def test_cli_nombre_incluye_sufijo_de_adaptacion(tmp_path: Path):
+    entrada = _crear_examen(tmp_path)
+    salida = tmp_path / "out"
+    codigo = main([
+        "--input", str(entrada),
+        "--output-dir", str(salida),
+        "--n-models", "1",
+        "--seed", "42",
+        "--adaptacion", "dislexia",
+    ])
+    assert codigo == 0
+    assert (salida / "modelo_0_seed42_dislexia.tex").exists()
+
+
+def test_cli_sin_adaptacion_no_anade_sufijo(tmp_path: Path):
+    entrada = _crear_examen(tmp_path)
+    salida = tmp_path / "out"
+    codigo = main([
+        "--input", str(entrada),
+        "--output-dir", str(salida),
+        "--n-models", "1",
+        "--seed", "42",
+    ])
+    assert codigo == 0
+    assert (salida / "modelo_0_seed42.tex").exists()
+
+
+def test_cli_ejecuciones_con_y_sin_adaptacion_no_se_pisan(tmp_path: Path):
+    entrada = _crear_examen(tmp_path)
+    salida = tmp_path / "out"
+    main([
+        "--input", str(entrada),
+        "--output-dir", str(salida),
+        "--n-models", "1",
+        "--seed", "42",
+    ])
+    main([
+        "--input", str(entrada),
+        "--output-dir", str(salida),
+        "--n-models", "1",
+        "--seed", "42",
+        "--adaptacion", "baja_vision",
+    ])
+    assert (salida / "modelo_0_seed42.tex").exists()
+    assert (salida / "modelo_0_seed42_baja_vision.tex").exists()
+
+
 def test_cli_combinacion_completa_funciona(tmp_path: Path):
     entrada = _crear_examen(tmp_path)
     salida = tmp_path / "out"

@@ -205,22 +205,22 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  Modo: {args.modo}")
     print()
 
+    examen_base = examen_original
+    if args.adaptacion:
+        examen_base = ADAPTACIONES[args.adaptacion](examen_original)
+
     archivos_generados: list[str] = []
     for i in range(args.n_models):
         semilla_modelo = args.seed + i
-        modelo = barajar(examen_original, seed=semilla_modelo)
-
-        if args.adaptacion:
-            modelo = ADAPTACIONES[args.adaptacion](modelo)
+        modelo = barajar(examen_base, seed=semilla_modelo)
 
         modos_a_generar = ["profesor", "alumno"] if args.modo == "ambas" else [args.modo]
 
         for modo in modos_a_generar:
             modelo_modo = aplicar_modo(modelo, modo)
-            if args.modo == "ambas":
-                nombre_archivo = f"{args.prefix}_{i}_seed{semilla_modelo}_{modo}.tex"
-            else:
-                nombre_archivo = f"{args.prefix}_{i}_seed{semilla_modelo}.tex"
+            sufijo_adaptacion = f"_{args.adaptacion}" if args.adaptacion else ""
+            sufijo_modo = f"_{modo}" if args.modo == "ambas" else ""
+            nombre_archivo = f"{args.prefix}_{i}_seed{semilla_modelo}{sufijo_adaptacion}{sufijo_modo}.tex"
             ruta_salida = args.output_dir / nombre_archivo
             ruta_salida.write_text(modelo_modo.to_latex(), encoding="utf-8")
             archivos_generados.append(nombre_archivo)
