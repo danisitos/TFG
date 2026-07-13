@@ -4,9 +4,9 @@ from fisauto.examen import Examen
 
 COMANDOS_DISLEXIA = (
     "\n"
-    r"\renewcommand{\familydefault}{\sfdefault}"
+    r"\sffamily"
     "\n"
-    r"\linespread{1.4}"
+    r"\linespread{1.4}\selectfont"
     "\n"
     r"\raggedright"
     "\n"

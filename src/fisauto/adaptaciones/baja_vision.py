@@ -2,9 +2,9 @@ from dataclasses import replace
 from fisauto.examen import Examen
 
 COMANDOS_BAJA_VISION = (
+    "\n\\sffamily"
     "\n\\fontsize{14pt}{17pt}\\selectfont"
     "\n\\linespread{1.5}"
-    "\n\\renewcommand{\\familydefault}{\\sfdefault}"
     "\n"
 )
 

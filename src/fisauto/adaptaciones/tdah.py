@@ -5,13 +5,17 @@ from fisauto.adaptaciones._llm_client import reformular_con_validacion
 
 COMANDOS_TDAH = (
     "\n"
-    r"\renewcommand{\familydefault}{\sfdefault}"
+    r"\sffamily"
     "\n"
-    r"\linespread{1.3}"
+    r"\linespread{1.3}\selectfont"
+    "\n"
+)
+
+COMANDOS_TDAH_PREGUNTAS = (
     "\n"
     r"\setlength{\parskip}{0.7em}"
     "\n"
-    r"\setlist[enumerate]{itemsep=0.6em}"
+    r"\setlist[enumerate,2]{itemsep=0.6em}"
     "\n"
 )
 
@@ -47,13 +51,23 @@ def adaptar(examen: Examen) -> Examen:
         else:
             preguntas_adaptadas.append(p)
 
-    # 2. Intervenciones tipográficas: inyectar comandos en el preámbulo.
     pos = examen.preambulo.find(r"\begin{document}")
     if pos == -1:
         raise ValueError("No se encontró \\begin{document} en el preámbulo del examen.")
     pos += len(r"\begin{document}")
-    preambulo_adaptado = (
-        examen.preambulo[:pos] + COMANDOS_TDAH + examen.preambulo[pos:]
-    )
+
+    pos_enum = examen.preambulo.find(r"\begin{enumerate}", pos)
+    if pos_enum != -1:
+        preambulo_adaptado = (
+            examen.preambulo[:pos]
+            + COMANDOS_TDAH
+            + examen.preambulo[pos:pos_enum]
+            + COMANDOS_TDAH_PREGUNTAS
+            + examen.preambulo[pos_enum:]
+        )
+    else:
+        preambulo_adaptado = (
+            examen.preambulo[:pos] + COMANDOS_TDAH + COMANDOS_TDAH_PREGUNTAS + examen.preambulo[pos:]
+        )
 
     return replace(examen, preambulo=preambulo_adaptado, preguntas=preguntas_adaptadas)

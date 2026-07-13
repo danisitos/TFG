@@ -5,7 +5,7 @@ from fisauto.adaptaciones._llm_client import reformular_con_validacion
 
 COMANDOS_DIF_COGNITIVA = (
     "\n"
-    r"\renewcommand{\familydefault}{\sfdefault}"
+    r"\sffamily"
     "\n"
     r"\fontsize{13pt}{16pt}\selectfont"
     "\n"
@@ -13,9 +13,13 @@ COMANDOS_DIF_COGNITIVA = (
     "\n"
     r"\raggedright"
     "\n"
+)
+
+COMANDOS_DIF_COGNITIVA_PREGUNTAS = (
+    "\n"
     r"\setlength{\parskip}{0.8em}"
     "\n"
-    r"\setlist[enumerate]{itemsep=0.8em}"
+    r"\setlist[enumerate,2]{itemsep=0.8em}"
     "\n"
 )
 
@@ -53,13 +57,23 @@ def adaptar(examen: Examen) -> Examen:
         else:
             preguntas_adaptadas.append(p)
 
-    # 2. Intervenciones tipográficas: inyectar comandos en el preámbulo.
     pos = examen.preambulo.find(r"\begin{document}")
     if pos == -1:
         raise ValueError("No se encontró \\begin{document} en el preámbulo del examen.")
     pos += len(r"\begin{document}")
-    preambulo_adaptado = (
-        examen.preambulo[:pos] + COMANDOS_DIF_COGNITIVA + examen.preambulo[pos:]
-    )
+
+    pos_enum = examen.preambulo.find(r"\begin{enumerate}", pos)
+    if pos_enum != -1:
+        preambulo_adaptado = (
+            examen.preambulo[:pos]
+            + COMANDOS_DIF_COGNITIVA
+            + examen.preambulo[pos:pos_enum]
+            + COMANDOS_DIF_COGNITIVA_PREGUNTAS
+            + examen.preambulo[pos_enum:]
+        )
+    else:
+        preambulo_adaptado = (
+            examen.preambulo[:pos] + COMANDOS_DIF_COGNITIVA + COMANDOS_DIF_COGNITIVA_PREGUNTAS + examen.preambulo[pos:]
+        )
 
     return replace(examen, preambulo=preambulo_adaptado, preguntas=preguntas_adaptadas)

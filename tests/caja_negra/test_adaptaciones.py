@@ -90,7 +90,7 @@ def test_dislexia_incluye_raggedright_y_sansfamily():
     examen = _examen_para_adaptar()
     resultado = dislexia.adaptar(examen)
     assert r"\raggedright" in resultado.preambulo
-    assert r"\sfdefault" in resultado.preambulo
+    assert r"\sffamily" in resultado.preambulo
 
 
 def test_tdah_inyecta_comandos_tipograficos():
