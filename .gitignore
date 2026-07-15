@@ -38,3 +38,9 @@ out_patterns/
 output/*.tex
 out/*.tex
 out_patterns/*.tex
+# Paquetes Python instalados en modo editable
+*.egg-info/
+
+# Historial de ejecuciones (se regenera automáticamente)
+_historial.csv
+**/_historial.csv

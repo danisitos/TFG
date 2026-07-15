@@ -1,0 +1,302 @@
+% Versión compatible con pdfLaTeX (el compilador por defecto de Overleaf).
+% No requiere XeLaTeX ni subir fuentes del sistema.
+%
+\documentclass[12pt]{article}
+
+% ========== Idioma ==========
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+% ========== Fuente sans-serif "tipo Impact" ==========
+% Sin fontspec. Como sustituto libre de Impact usamos el sans-serif
+% en negrita (\sffamily\bfseries). Si en el futuro quieres afinar,
+% puedes sustituirlo por un paquete como \usepackage{helvet} o
+% \usepackage{universal}; pero por defecto ya queda razonablemente
+% parecido al Word.
+\newcommand{\impactfont}{\sffamily\bfseries}
+
+% ========== Paquetes ==========
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{needspace}
+\usepackage{array}
+% ulem: subrayado con salto de línea (\uline). normalem para no redefinir \emph
+\usepackage[normalem]{ulem}
+
+% ========== Geometría ==========
+\geometry{
+  a4paper,
+  top=5cm,
+  bottom=2.5cm,
+  left=2.5cm,
+  right=2.5cm,
+  headheight=110pt,
+  headsep=12pt
+}
+
+% ========== Colores ==========
+\definecolor{upmblue}{RGB}{183,200,214}
+\definecolor{upmgray}{RGB}{229,235,241}
+\definecolor{upmline}{gray}{0.55}
+% Azul oscuro "UPM" para texto resaltado (el de Word)
+\definecolor{upmnavy}{RGB}{31,73,125}
+
+% =============================================================
+%   MARCADO DE LA OPCIÓN CORRECTA
+% =============================================================
+% El parser Python detecta \correcta{...} como la opción correcta.
+% Para decidir cómo se renderiza en el PDF, comenta/descomenta una
+% de las dos líneas siguientes:
+\newcommand{\correcta}[1]{\textbf{#1}}   % Modo profesor: la marca en negrita
+\newcommand{\correctaImg}[1]{{\setlength{\fboxsep}{1pt}\fbox{#1}}}   % Modo profesor: imagen con marco fino
+% \newcommand{\correcta}[1]{#1}            % Modo alumno:   la deja indistinguible
+
+% =============================================================
+%   DATOS DEL EXAMEN  (editar aquí para cada modelo)
+% =============================================================
+\newcommand{\examtitle}{Examen de Fundamentos de Ingeniería del Software}
+\newcommand{\examdate}{15 de marzo de 2024}
+\newcommand{\examduration}{60 minutos}
+\newcommand{\examversion}{A}
+\newcommand{\examnotesdate}{Lunes, 18 de marzo de 2024}
+\newcommand{\examreviewdate}{Miércoles, 20 de marzo de 2024, 16:00}
+
+% =============================================================
+%   CABECERA
+% =============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+% Insignia "Versión X"
+\newcommand{\VersionBadge}[1]{%
+  \begin{tikzpicture}[baseline=(c.base)]
+    \node (c)[circle, draw=black, line width=1pt,
+              minimum size=1.55cm, inner sep=1pt, align=center]{%
+      \scriptsize Versión\\[-2pt]\LARGE\bfseries #1};
+  \end{tikzpicture}%
+}
+
+% Cabecera: fila 1 (círculo + logos) + fila 2 (título + banda) + línea.
+% Fila 2: dos minipages en paralelo, el título a la izquierda con ancho
+% fijo (para que no invada la zona de la banda) y la banda a la derecha.
+\newcommand{\ExamHeader}{%
+  % --- Fila 1: versión, logos (centrados al mismo eje vertical) ---
+  \hspace*{-1.1cm}\raisebox{-0.30cm}{\VersionBadge{\examversion}}\hspace{8pt}%
+  \raisebox{-0.18cm}{\includegraphics[height=1.3cm]{image/logoescudoupm.png}}%
+  \hfill
+  \raisebox{-0.18cm}{\includegraphics[height=1.3cm]{image/etsisilogo.png}}\\[8pt]
+  % --- Fila 2: título (izquierda) + banda azul (derecha) ---
+  \begin{minipage}[c]{\dimexpr\textwidth-4.9cm\relax}%
+    \raggedright
+    {\impactfont\large \examtitle}%
+  \end{minipage}%
+  \hfill
+  \colorbox{upmblue}{%
+    \parbox{4.2cm}{\raggedright\impactfont\small \examdate, Duración: \examduration}%
+  }\\[3pt]
+  {\color{upmline}\rule{\textwidth}{0.4pt}}%
+}
+
+\fancyhead[C]{\ExamHeader}
+\fancyfoot[R]{\thepage}
+
+% =============================================================
+%   Utilidades para preguntas
+% =============================================================
+
+% \pregunta[N] = \item que fuerza salto si no caben N líneas en la página.
+\newcommand{\pregunta}[1][10]{\needspace{#1\baselineskip}\item}
+
+% Grid 2x2 flexible para 4 opciones.
+% Uso: \opcionesGrid{anchoColumna}{cellA}{cellB}{cellC}{cellD}
+% Cada cell puede ser texto normal o \includegraphics, o mezcla de ambos.
+% El ancho de columna debe permitir que dos imágenes + labels quepan en el
+% ancho de página (0.38\textwidth es buen valor de partida).
+\newcommand{\opcionesGrid}[5]{%
+  \par\smallskip
+  \setlength{\tabcolsep}{4pt}%
+  \renewcommand{\arraystretch}{1.3}%
+  \noindent\begin{tabular}{@{}>{\bfseries}r @{\ } m{#1} @{\hspace{1.5em}} >{\bfseries}r @{\ } m{#1}@{}}
+    a) & #2 & b) & #3 \\[8pt]
+    c) & #4 & d) & #5 \\
+  \end{tabular}\par\smallskip
+}
+
+\renewcommand{\correcta}[1]{#1}
+\renewcommand{\correctaImg}[1]{#1}
+\begin{document}
+
+% =============================================================
+%   PÁGINA 1: caja de notas + instrucciones
+% =============================================================
+\thispagestyle{fancy}
+
+\noindent
+\colorbox{upmgray}{%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}\vspace{2pt}
+    \begin{tabular}{@{}l@{\hspace{1em}}l@{}}
+      \textbf{Publicación de notas:} & \examnotesdate \\
+      \textbf{Revisión:}             & \examreviewdate \\
+    \end{tabular}\vspace{2pt}
+  \end{minipage}%
+}
+
+\vspace{10pt}
+
+% ----- Instrucciones en azul UPM, negritas selectivas -----
+\begingroup
+\color{upmnavy}
+\noindent Es preciso identificarse mediante \textbf{apellidos y nombre}, así como el \textbf{carné de la UPM} (o en su defecto \textbf{DNI o pasaporte}). \textbf{Cualquier dispositivo electrónico, incluidos teléfonos móviles, debe estar apagado y guardado}. Es obligatorio entregar el examen, aunque no conteste a ninguna pregunta. No se puede salir del examen durante los primeros \textbf{20 minutos}. Este examen tiene una duración de \textbf{60 minutos} y consta de \textbf{15 preguntas}. Existen diferentes versiones del examen. Cada pregunta solo tiene una respuesta correcta y todas las preguntas tienen la misma puntuación. Cada respuesta \textbf{correcta} suma \textbf{1 punto} y cada respuesta \textbf{incorrecta} resta \textbf{0,33 puntos}. Las respuestas en blanco no suman ni restan.
+
+\noindent La \textbf{\uline{RESPUESTA DEFINITIVA SE DEBE RELLENAR EN LA PLANTILLA DE RESPUESTAS.}} Solo se tendrán en cuenta las respuestas especificadas en la plantilla, no se tendrán en cuenta las anotaciones o contestaciones en el resto del examen.
+\endgroup
+
+\includegraphics[width=\textwidth]{image/InstruccionesExamen.png}
+
+\newpage
+
+% =============================================================
+%   PREGUNTAS
+% =============================================================
+\begin{enumerate}[leftmargin=*, itemsep=0.8ex, parsep=0pt, topsep=0.5ex]
+
+
+\pregunta[10] Acerca del siguiente diagrama de casos de uso, seleccione la afirmación correcta:
+  \begin{center}
+    \includegraphics[width=0.5\textwidth]{image/diagrampregunta3.jpg}
+  \end{center}
+  \begin{enumerate}[label=\alph*)]
+    \item El diagrama es incorrecto porque existen actores equivalentes.
+    \item El diagrama es correcto.
+    \item \correcta{Las entidades representadas por Actor1 pueden participar en el caso de uso UseCase2, ya que este actor tiene una relación de generalización con Actor2.}
+    \item Ninguna de las otras respuestas es correcta.
+  \end{enumerate}
+\pregunta[10] Dado el siguiente diagrama de actividad, seleccione la afirmación correcta.
+  \begin{center}
+    \includegraphics[width=0.5\textwidth]{image/Imagen11.jpg}
+  \end{center}
+  \begin{enumerate}[label=\alph*)]
+    \item Se debe borrar el estado final porque representa un sistema.
+    \item \correcta{El elemento de sincronización podría ser eliminado.}
+    \item El diagrama es incorrecto porque hay una actividad inalcanzable.
+    \item El diagrama es incorrecto porque tiene un bucle.
+  \end{enumerate}
+\pregunta[10] Dado el siguiente diagrama de transición de estados asociado a una clase y asumiendo que la representación de todos los estados es correcta, se puede afirmar que:
+  \begin{center}
+    \includegraphics[width=0.5\textwidth]{image/Imagen5.jpg}
+  \end{center}
+  \begin{enumerate}[label=\alph*)]
+    \item El diagrama es correcto.
+    \item Exclusivamente hay un tipo de error: existen estados inalcanzables.
+    \item Exclusivamente hay un error: falta un estado final.
+    \item \correcta{Hay varios errores, entre ellos que existe al menos un estado inalcanzable.}
+  \end{enumerate}
+\pregunta[10] Dado el siguiente diagrama es posible afirmar:
+  \begin{center}
+    \includegraphics[width=0.5\textwidth]{image/Imagen12.jpg}
+  \end{center}
+  \begin{enumerate}[label=\alph*)]
+    \item El diagrama es incorrecto.
+    \item \correcta{El caso de uso C4 necesita al caso de uso C3 para poder terminar.}
+    \item El caso de uso C2 siempre necesitará del actor ``External'' para terminar.
+    \item Los clientes no podrán participar en el caso de uso C5.
+  \end{enumerate}
+\pregunta[10] El desarrollo basado en líneas de producto software es especialmente adecuado para:
+  \begin{enumerate}[label=\alph*)]
+    \item Entregar software valioso y funcional al cliente de forma continua.
+    \item Crear un producto software cuyo desarrollo entrañe un alto nivel de riesgo.
+    \item \correcta{Desarrollar un conjunto de productos software de un determinado dominio con características comunes.}
+    \item Desarrollar un producto software partiendo de especificaciones formales y aplicando una línea de transformaciones específica.
+  \end{enumerate}
+\pregunta[10] Se pretende modelar un sistema en el que existen libros, que pueden ser físicos o audiolibros. ¿Cuál de las afirmaciones sobre el siguiente diagrama es cierta?
+  \begin{center}
+    \includegraphics[width=0.5\textwidth]{image/DiagramaPregunta2.png}
+  \end{center}
+  \begin{enumerate}[label=\alph*)]
+    \item El diagrama es incorrecto, ya que la clase ``Libro'' debería tener un atributo ``tipo'' que pueda tomar exclusivamente los valores FÍSICO y AUDIOLIBRO.
+    \item El diagrama es correcto, ya que permite representar todas las entidades del problema.
+    \item \correcta{El diagrama es incorrecto, ya que habría que eliminar la clase ``Audiolibro'' manteniendo la herencia total y disjunta.}
+    \item Ninguna de las otras respuestas es verdadera.
+  \end{enumerate}
+\pregunta[14] Tras el lanzamiento de un software de registro de tiempo para el sector de la construcción, diseñado para cumplir meticulosamente con las regulaciones laborales vigentes, su adopción fue inmediata entre las empresas que buscaban digitalizar y optimizar el seguimiento de horas trabajadas. No obstante, la introducción repentina de una nueva legislación sobre el registro obligatorio de pausas y descansos laborales puso de manifiesto una carencia en el sistema. ¿Qué actividad hay que realizar para solventar esta situación?
+  \begin{enumerate}[label=\alph*)]
+    \item \correcta{Evolución.}
+    \item Especificación de Requisitos.
+    \item Mantenimiento.
+    \item Diseño e Implementación.
+  \end{enumerate}
+\pregunta[10] Seleccione la afirmación correcta:
+  \begin{enumerate}[label=\alph*)]
+    \item \correcta{El uso de UML es complementario a la ERS.}
+    \item UML permite representar en los diagramas los requisitos funcionales y no funcionales gracias a los casos de uso.
+    \item UML permite la creación de diagramas estáticos o estructurales del sistema, pero no dinámicos o de comportamiento.
+    \item UML solo se emplea en la fase de requisitos.
+  \end{enumerate}
+\pregunta[26] Una aplicación de vehículos de transporte con conductor VTC (como Uber, Cabify, etc.) permite realizar los cobros a los usuarios tras finalizar cada viaje con su tarjeta de débito/crédito a través de una pasarela de pago. Todos los abonos quedan registrados en la aplicación y, a final de mes, se realiza un proceso de pago a los conductores, que es completamente diferente al proceso de pago realizado por los clientes. El pago a los conductores se realiza de forma automática mediante la pasarela de pago, recibiendo los conductores una notificación de la aplicación que les informa de que el pago ha sido realizado. Indique cuál de estos diagramas de casos de uso es correcto para modelar la aplicación:
+  \opcionesGrid{0.30\textwidth}
+    {\correctaImg{\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen10d.jpg}}}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen10c.jpg}}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen10a.jpg}}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen10b.jpg}}
+\pregunta[10] Se pretende modelar un sistema en el que existen libros, que pueden ser físicos o audiolibros. ¿Cuál de las afirmaciones sobre el siguiente diagrama es cierta?
+  \begin{center}
+    \includegraphics[width=0.5\textwidth]{image/Imagen8.jpg}
+  \end{center}
+  \begin{enumerate}[label=\alph*)]
+    \item El diagrama es correcto, ya que permite representar todas las entidades del problema.
+    \item Ninguna de las otras respuestas es verdadera.
+    \item \correcta{El diagrama es incorrecto, ya que la clase ``Libro'' debería tener un atributo ``tipo'' que pueda tomar exclusivamente los valores FÍSICO y AUDIOLIBRO.}
+    \item El diagrama es incorrecto, ya que habría que eliminar la clase ``Audiolibro'' manteniendo la herencia total y disjunta.
+  \end{enumerate}
+\pregunta[10] Dado el siguiente diagrama de clases de análisis que representa la primera aparición de una localización en un libro:
+  \begin{center}
+    \includegraphics[width=0.5\textwidth]{image/Imagen6.jpg}
+  \end{center}
+  Se quieren realizar los cambios necesarios para que el sistema registre todas las páginas de un libro en las que aparece una localización. Indique cuál de las siguientes opciones es correcta:
+  \opcionesGrid{0.38\textwidth}
+    {\correcta{Todas las opciones son válidas para implementar el cambio solicitado.}}
+    {\includegraphics[width=0.38\textwidth]{image/Imagen6d.jpg}}
+    {\includegraphics[width=0.38\textwidth]{image/Imagen6b.jpg}}
+    {\includegraphics[width=0.38\textwidth]{image/Imagen6c.jpg}}
+\pregunta[26] Tras el lanzamiento de un software de registro de tiempo para el sector de la construcción, diseñado para cumplir meticulosamente con las regulaciones laborales vigentes, su adopción fue inmediata entre las empresas que buscaban digitalizar y optimizar el seguimiento de horas trabajadas. No obstante, la introducción repentina de una nueva legislación sobre el registro obligatorio de pausas y descansos laborales puso de manifiesto una carencia en el sistema. ¿Qué actividad hay que realizar para solventar esta situación?
+  \opcionesGrid{0.30\textwidth}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen9c.jpg}}
+    {\correctaImg{\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen9b.jpg}}}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen9d.jpg}}
+    {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen9a.jpg}}
+\pregunta[10] Dado el siguiente diagrama de clases de análisis de un determinado sistema software y considerando que el método \texttt{getEdadMediaParticipantes()} debe devolver la edad media de todos los deportistas que participan en una determinada competición, se puede afirmar que:
+  \begin{center}
+    \includegraphics[width=0.5\textwidth]{image/Imagen13.png}
+  \end{center}
+  \begin{enumerate}[label=\alph*)]
+    \item \correcta{El diagrama es incorrecto puesto que, de acuerdo a él, los objetos de la clase `Competicion' no podrán obtener la información que necesita el método \texttt{getEdadMediaParticipantes()}.}
+    \item Ninguna de las otras respuestas es verdadera.
+    \item El atributo `pais' de la clase `Equipo' debería ser eliminado puesto que no aporta ninguna información adicional ya que la clase `Deportista' tiene el mismo atributo.
+    \item La clase `Competicion' debería tener necesariamente un atributo `edadmedia' y no el método \texttt{getEdadMediaParticipantes()}.
+  \end{enumerate}
+\pregunta[10] Cuando hablamos de los casos de uso extendidos (seleccione afirmación correcta):
+  \begin{enumerate}[label=\alph*)]
+    \item Si existe un include, deberá estar presente en la secuencia normal.
+    \item Los extend e include siempre serán los pasos finales de un caso de uso, tanto en la secuencia normal como en las alternativas respectivamente.
+    \item Si existe un include, deberá aparecer tanto en la secuencia normal como en las alternativas.
+    \item \correcta{Si existe un extend, puede aparecer tanto en la secuencia normal como en las alternativas.}
+  \end{enumerate}
+\pregunta[10] Cuando hablamos de los casos de uso extendidos (seleccione afirmación correcta):
+  \begin{center}
+    \includegraphics[width=0.5\textwidth]{image/Imagen7.jpg}
+  \end{center}
+  \begin{enumerate}[label=\alph*)]
+    \item Si existe un extend, puede aparecer tanto en la secuencia normal como en las alternativas.
+    \item \correcta{Si existe un include, deberá estar presente en la secuencia normal.}
+    \item Los extend e include siempre serán los pasos finales de un caso de uso, tanto en la secuencia normal como en las alternativas respectivamente.
+    \item Si existe un include, deberá aparecer tanto en la secuencia normal como en las alternativas.
+  \end{enumerate}
+
+\end{enumerate}
+\end{document}

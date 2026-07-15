@@ -15,8 +15,10 @@ Opciones:
     --input       Archivo .tex de entrada (obligatorio).
     --output-dir  Carpeta de salida. Se crea si no existe. Por defecto: ./out.
     --n-models    Número de modelos a generar. Por defecto: 4.
-    --seed        Semilla base. Cada modelo i usa seed + i. Por defecto: 0.
-    --prefix      Prefijo del nombre de archivo de cada modelo. Por defecto: "modelo".
+    --seed        Semilla base. Cada modelo i usa seed + i. Si no se indica, se genera
+                  a partir del timestamp actual (mostrada en salida para reproducir).
+    --prefix      Prefijo del nombre de archivo de cada modelo. Por defecto: el nombre del
+                  fichero de entrada sin extensión (evita colisiones entre exámenes distintos).
     --adaptacion  Adaptación a aplicar (baja_vision, dislexia, tdah, dificultad_cognitiva).
                   Opcional. Si no se indica, los modelos se generan sin adaptación.
     --modo        Modo de renderizado de la opción correcta: 'profesor' (la correcta en negrita), 'alumno' (indistinguible), 'ambas' (genera ambas versiones de cada modelo). 
@@ -129,8 +131,14 @@ def _construir_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--prefix",
         type=str,
-        default="modelo",
-        help='Prefijo del nombre de archivo de cada modelo. Por defecto: "modelo".',
+        default=None,
+        help=(
+            "Prefijo del nombre de archivo de cada modelo. "
+            "Si no se indica, se usa el nombre del fichero de entrada sin extensión "
+            "(por ejemplo, main_cultura.tex → main_cultura_0_seed42.tex). "
+            "Así, dos ejecuciones sobre exámenes distintos con la misma semilla "
+            "no producen ficheros con el mismo nombre."
+        ),
     )
     parser.add_argument(
         "--adaptacion",
@@ -205,6 +213,9 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  Modo: {args.modo}")
     print()
 
+    # Resolver prefijo: por defecto, el nombre del fichero de entrada sin extensión.
+    prefix = args.prefix if args.prefix else args.input.stem
+
     examen_base = examen_original
     if args.adaptacion:
         examen_base = ADAPTACIONES[args.adaptacion](examen_original)
@@ -220,26 +231,36 @@ def main(argv: list[str] | None = None) -> int:
             modelo_modo = aplicar_modo(modelo, modo)
             sufijo_adaptacion = f"_{args.adaptacion}" if args.adaptacion else ""
             sufijo_modo = f"_{modo}" if args.modo == "ambas" else ""
-            nombre_archivo = f"{args.prefix}_{i}_seed{semilla_modelo}{sufijo_adaptacion}{sufijo_modo}.tex"
+            nombre_archivo = f"{prefix}_{i}_seed{semilla_modelo}{sufijo_adaptacion}{sufijo_modo}.tex"
             ruta_salida = args.output_dir / nombre_archivo
             ruta_salida.write_text(modelo_modo.to_latex(), encoding="utf-8")
             archivos_generados.append(nombre_archivo)
             print(f"  {nombre_archivo} (seed={semilla_modelo}, modo={modo})")
 
-    historial = _registrar_ejecucion(
-        output_dir=args.output_dir,
-        input_path=args.input,
-        seed=args.seed,
-        n_models=args.n_models,
-        adaptacion=args.adaptacion,
-        modo=args.modo,
-        archivos_generados=archivos_generados,
-    )
+    try:
+        historial = _registrar_ejecucion(
+            output_dir=args.output_dir,
+            input_path=args.input,
+            seed=args.seed,
+            n_models=args.n_models,
+            adaptacion=args.adaptacion,
+            modo=args.modo,
+            archivos_generados=archivos_generados,
+        )
+        historial_msg = f"Historial actualizado: {historial}"
+    except (PermissionError, OSError) as e:
+        # Común en Windows si Excel/otro proceso tiene el _historial.csv abierto.
+        # No es crítico: los .tex ya están escritos. Avisamos pero devolvemos 0.
+        historial_msg = (
+            f"Aviso: no se pudo actualizar el historial ({type(e).__name__}: {e}). "
+            "Los ficheros .tex se han generado correctamente; ciérralo en Excel u "
+            "otra aplicación y vuelve a ejecutar para actualizarlo."
+        )
 
     print()
     print(f"Listo. {len(archivos_generados)} archivos escritos en {args.output_dir}.")
     print(f"Para regenerar este examen exactamente igual, ejecuta con --seed {args.seed}.")
-    print(f"Historial actualizado: {historial}")
+    print(historial_msg)
     return 0
 
 

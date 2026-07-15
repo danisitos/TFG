@@ -52,7 +52,7 @@ def test_cli_genera_modelos_con_flujo_basico(tmp_path: Path):
         "--seed", "42",
     ])
     assert codigo == 0
-    archivos = list(salida.glob("modelo_*.tex"))
+    archivos = list(salida.glob("examen_*.tex"))
     assert len(archivos) == 3
 
 
@@ -88,7 +88,7 @@ def test_cli_n_models_uno_es_valido(tmp_path: Path):
         "--n-models", "1",
     ])
     assert codigo == 0
-    assert len(list(salida.glob("modelo_*.tex"))) == 1
+    assert len(list(salida.glob("examen_*.tex"))) == 1
 
 
 def test_cli_n_models_dos_es_valido(tmp_path: Path):
@@ -100,7 +100,7 @@ def test_cli_n_models_dos_es_valido(tmp_path: Path):
         "--n-models", "2",
     ])
     assert codigo == 0
-    assert len(list(salida.glob("modelo_*.tex"))) == 2
+    assert len(list(salida.glob("examen_*.tex"))) == 2
 
 
 def test_cli_n_models_nominal_50_es_valido(tmp_path: Path):
@@ -112,7 +112,7 @@ def test_cli_n_models_nominal_50_es_valido(tmp_path: Path):
         "--n-models", "50",
     ])
     assert codigo == 0
-    assert len(list(salida.glob("modelo_*.tex"))) == 50
+    assert len(list(salida.glob("examen_*.tex"))) == 50
 
 
 def test_cli_n_models_alto_100_es_valido(tmp_path: Path):
@@ -124,7 +124,7 @@ def test_cli_n_models_alto_100_es_valido(tmp_path: Path):
         "--n-models", "100",
     ])
     assert codigo == 0
-    assert len(list(salida.glob("modelo_*.tex"))) == 100
+    assert len(list(salida.glob("examen_*.tex"))) == 100
 
 
 def test_cli_n_models_muy_alto_101_es_valido(tmp_path: Path):
@@ -136,7 +136,7 @@ def test_cli_n_models_muy_alto_101_es_valido(tmp_path: Path):
         "--n-models", "101",
     ])
     assert codigo == 0
-    assert len(list(salida.glob("modelo_*.tex"))) == 101
+    assert len(list(salida.glob("examen_*.tex"))) == 101
 
 
 def test_cli_n_models_negativo_devuelve_error(tmp_path: Path):
@@ -159,7 +159,7 @@ def test_cli_seed_cero_es_valido(tmp_path: Path):
         "--n-models", "1",
     ])
     assert codigo == 0
-    assert (salida / "modelo_0_seed0.tex").exists()
+    assert (salida / "examen_0_seed0.tex").exists()
 
 
 def test_cli_seed_uno_es_valido(tmp_path: Path):
@@ -219,7 +219,7 @@ def test_cli_seed_omitido_se_autogenera(tmp_path: Path):
         "--n-models", "1",
     ])
     assert codigo == 0
-    archivos = list(salida.glob("modelo_0_seed*.tex"))
+    archivos = list(salida.glob("examen_0_seed*.tex"))
     assert len(archivos) == 1
 
 
@@ -267,7 +267,7 @@ def test_cli_es_reproducible_con_misma_semilla(tmp_path: Path):
         "--n-models", "2",
         "--seed", "7",
     ])
-    for nombre in ["modelo_0_seed7.tex", "modelo_1_seed8.tex"]:
+    for nombre in ["examen_0_seed7.tex", "examen_1_seed8.tex"]:
         c1 = (salida_1 / nombre).read_text(encoding="utf-8")
         c2 = (salida_2 / nombre).read_text(encoding="utf-8")
         assert c1 == c2
@@ -289,8 +289,8 @@ def test_cli_semillas_distintas_producen_resultados_distintos(tmp_path: Path):
         "--n-models", "1",
         "--seed", "99",
     ])
-    c1 = (salida_1 / "modelo_0_seed7.tex").read_text(encoding="utf-8")
-    c2 = (salida_2 / "modelo_0_seed99.tex").read_text(encoding="utf-8")
+    c1 = (salida_1 / "examen_0_seed7.tex").read_text(encoding="utf-8")
+    c2 = (salida_2 / "examen_0_seed99.tex").read_text(encoding="utf-8")
     assert c1 != c2
 
 
@@ -304,7 +304,7 @@ def test_cli_con_adaptacion_baja_vision(tmp_path: Path):
         "--adaptacion", "baja_vision",
     ])
     assert codigo == 0
-    contenido = list(salida.glob("modelo_*.tex"))[0].read_text(encoding="utf-8")
+    contenido = list(salida.glob("examen_*.tex"))[0].read_text(encoding="utf-8")
     assert r"\fontsize" in contenido
 
 
@@ -318,7 +318,7 @@ def test_cli_con_adaptacion_dislexia(tmp_path: Path):
         "--adaptacion", "dislexia",
     ])
     assert codigo == 0
-    contenido = list(salida.glob("modelo_*.tex"))[0].read_text(encoding="utf-8")
+    contenido = list(salida.glob("examen_*.tex"))[0].read_text(encoding="utf-8")
     assert r"\raggedright" in contenido
 
 
@@ -354,7 +354,7 @@ def test_cli_modo_profesor_inyecta_textbf(tmp_path: Path):
         "--modo", "profesor",
     ])
     assert codigo == 0
-    contenido = list(salida.glob("modelo_*.tex"))[0].read_text(encoding="utf-8")
+    contenido = list(salida.glob("examen_*.tex"))[0].read_text(encoding="utf-8")
     assert r"\renewcommand{\correcta}[1]{\textbf{#1}}" in contenido
 
 
@@ -368,7 +368,7 @@ def test_cli_modo_alumno_inyecta_identidad(tmp_path: Path):
         "--modo", "alumno",
     ])
     assert codigo == 0
-    contenido = list(salida.glob("modelo_*.tex"))[0].read_text(encoding="utf-8")
+    contenido = list(salida.glob("examen_*.tex"))[0].read_text(encoding="utf-8")
     assert r"\renewcommand{\correcta}[1]{#1}" in contenido
 
 
@@ -382,8 +382,8 @@ def test_cli_modo_ambas_genera_dos_archivos_por_modelo(tmp_path: Path):
         "--modo", "ambas",
     ])
     assert codigo == 0
-    profesor_files = list(salida.glob("modelo_*_profesor.tex"))
-    alumno_files = list(salida.glob("modelo_*_alumno.tex"))
+    profesor_files = list(salida.glob("examen_*_profesor.tex"))
+    alumno_files = list(salida.glob("examen_*_alumno.tex"))
     assert len(profesor_files) == 2
     assert len(alumno_files) == 2
 
@@ -399,7 +399,7 @@ def test_cli_nombre_incluye_sufijo_de_adaptacion(tmp_path: Path):
         "--adaptacion", "dislexia",
     ])
     assert codigo == 0
-    assert (salida / "modelo_0_seed42_dislexia.tex").exists()
+    assert (salida / "examen_0_seed42_dislexia.tex").exists()
 
 
 def test_cli_sin_adaptacion_no_anade_sufijo(tmp_path: Path):
@@ -412,7 +412,7 @@ def test_cli_sin_adaptacion_no_anade_sufijo(tmp_path: Path):
         "--seed", "42",
     ])
     assert codigo == 0
-    assert (salida / "modelo_0_seed42.tex").exists()
+    assert (salida / "examen_0_seed42.tex").exists()
 
 
 def test_cli_ejecuciones_con_y_sin_adaptacion_no_se_pisan(tmp_path: Path):
@@ -431,8 +431,8 @@ def test_cli_ejecuciones_con_y_sin_adaptacion_no_se_pisan(tmp_path: Path):
         "--seed", "42",
         "--adaptacion", "baja_vision",
     ])
-    assert (salida / "modelo_0_seed42.tex").exists()
-    assert (salida / "modelo_0_seed42_baja_vision.tex").exists()
+    assert (salida / "examen_0_seed42.tex").exists()
+    assert (salida / "examen_0_seed42_baja_vision.tex").exists()
 
 
 def test_cli_combinacion_completa_funciona(tmp_path: Path):
@@ -447,7 +447,7 @@ def test_cli_combinacion_completa_funciona(tmp_path: Path):
         "--modo", "ambas",
     ])
     assert codigo == 0
-    archivos = list(salida.glob("modelo_*.tex"))
+    archivos = list(salida.glob("examen_*.tex"))
     assert len(archivos) == 8
 
 
@@ -485,3 +485,56 @@ def test_cli_historial_acumula_ejecuciones(tmp_path: Path):
     historial = (salida / "_historial.csv").read_text(encoding="utf-8")
     lineas = [l for l in historial.split("\n") if l.strip()]
     assert len(lineas) == 3
+
+
+def test_cli_prefix_por_defecto_usa_nombre_del_examen(tmp_path: Path):
+    entrada = tmp_path / "mi_examen.tex"
+    entrada.write_text(TEX_MINIMO, encoding="utf-8")
+    salida = tmp_path / "out"
+    codigo = main([
+        "--input", str(entrada),
+        "--output-dir", str(salida),
+        "--n-models", "1",
+        "--seed", "42",
+    ])
+    assert codigo == 0
+    assert (salida / "mi_examen_0_seed42.tex").exists()
+
+
+def test_cli_prefix_explicito_sobreescribe_el_nombre_del_examen(tmp_path: Path):
+    entrada = tmp_path / "mi_examen.tex"
+    entrada.write_text(TEX_MINIMO, encoding="utf-8")
+    salida = tmp_path / "out"
+    codigo = main([
+        "--input", str(entrada),
+        "--output-dir", str(salida),
+        "--n-models", "1",
+        "--seed", "42",
+        "--prefix", "custom",
+    ])
+    assert codigo == 0
+    assert (salida / "custom_0_seed42.tex").exists()
+    assert not (salida / "mi_examen_0_seed42.tex").exists()
+
+
+def test_cli_examenes_distintos_con_misma_semilla_no_colisionan(tmp_path: Path):
+    examen_a = tmp_path / "examen_a.tex"
+    examen_b = tmp_path / "examen_b.tex"
+    examen_a.write_text(TEX_MINIMO, encoding="utf-8")
+    examen_b.write_text(TEX_MINIMO, encoding="utf-8")
+    salida = tmp_path / "out"
+
+    main([
+        "--input", str(examen_a),
+        "--output-dir", str(salida),
+        "--n-models", "1",
+        "--seed", "42",
+    ])
+    main([
+        "--input", str(examen_b),
+        "--output-dir", str(salida),
+        "--n-models", "1",
+        "--seed", "42",
+    ])
+    assert (salida / "examen_a_0_seed42.tex").exists()
+    assert (salida / "examen_b_0_seed42.tex").exists()

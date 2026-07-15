@@ -53,6 +53,7 @@
 % Para decidir cómo se renderiza en el PDF, comenta/descomenta una
 % de las dos líneas siguientes:
 \newcommand{\correcta}[1]{\textbf{#1}}   % Modo profesor: la marca en negrita
+\newcommand{\correctaImg}[1]{{\setlength{\fboxsep}{1pt}\fbox{#1}}}   % Modo profesor: imagen con marco fino
 % \newcommand{\correcta}[1]{#1}            % Modo alumno:   la deja indistinguible
 
 % =============================================================
@@ -252,7 +253,7 @@
 \pregunta[26] Tras el lanzamiento de un software de registro de tiempo para el sector de la construcción, diseñado para cumplir meticulosamente con las regulaciones laborales vigentes, su adopción fue inmediata entre las empresas que buscaban digitalizar y optimizar el seguimiento de horas trabajadas. No obstante, la introducción repentina de una nueva legislación sobre el registro obligatorio de pausas y descansos laborales puso de manifiesto una carencia en el sistema. ¿Qué actividad hay que realizar para solventar esta situación?
   \opcionesGrid{0.30\textwidth}
     {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen9a.jpg}}
-    {\correcta{\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen9b.jpg}}}
+    {\correctaImg{\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen9b.jpg}}}
     {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen9c.jpg}}
     {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen9d.jpg}}
 
@@ -261,7 +262,7 @@
     {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen10a.jpg}}
     {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen10b.jpg}}
     {\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen10c.jpg}}
-    {\correcta{\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen10d.jpg}}}
+    {\correctaImg{\includegraphics[width=0.30\textwidth,height=5.5cm,keepaspectratio]{image/Imagen10d.jpg}}}
 
 \pregunta Dado el siguiente diagrama de actividad, seleccione la afirmación correcta.
   \begin{center}

@@ -3,9 +3,17 @@ from dataclasses import replace
 from fisauto.examen import Examen
 
 
-# Redefiniciones de la macro \correcta según el modo.
-COMANDO_PROFESOR = r"\renewcommand{\correcta}[1]{\textbf{#1}}"
-COMANDO_ALUMNO = r"\renewcommand{\correcta}[1]{#1}"
+COMANDO_PROFESOR = (
+    r"\renewcommand{\correcta}[1]{\textbf{#1}}"
+    "\n"
+    r"\renewcommand{\correctaImg}[1]{{\setlength{\fboxsep}{1pt}\fbox{#1}}}"
+)
+
+COMANDO_ALUMNO = (
+    r"\renewcommand{\correcta}[1]{#1}"
+    "\n"
+    r"\renewcommand{\correctaImg}[1]{#1}"
+)
 
 
 def aplicar_modo(examen: Examen, modo: str) -> Examen:

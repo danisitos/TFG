@@ -30,7 +30,7 @@ INSTRUCCION_TDAH = (
     "3. Si el enunciado original ya es corto y claro (menos de 2 frases), "
     "DEVUÉLVELO SIN CAMBIOS, tal cual.\n"
     "4. Conserva intactos: términos técnicos (UML, ERS, caso de uso, "
-    "extend, include, etc.), nombres propios, fórmulas, número y todos "
+    "extend, include, etc.), nombres propios, fórmulas, números y todos "
     "los comandos LaTeX (\\includegraphics, \\begin, \\end, \\textbf, etc.).\n"
     "5. Solo divide frases si una frase tiene más de 25 palabras. Divídela "
     "en frases más cortas, manteniendo EXACTAMENTE el mismo significado.\n"

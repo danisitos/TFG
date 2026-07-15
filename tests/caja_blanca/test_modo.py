@@ -73,3 +73,16 @@ def test_modo_sin_begin_document_en_preambulo_lanza_error():
     examen = Examen(preambulo="texto sin begin", preguntas=[pregunta], cierre="")
     with pytest.raises(ValueError, match=r"\\begin\{document\}"):
         aplicar_modo(examen, "profesor")
+
+
+def test_modo_profesor_incluye_renewcommand_correctaimg():
+    examen = _examen_minimo()
+    resultado = aplicar_modo(examen, "profesor")
+    assert r"\renewcommand{\correctaImg}" in resultado.preambulo
+    assert r"\fbox" in resultado.preambulo
+
+
+def test_modo_alumno_correctaimg_es_identidad():
+    examen = _examen_minimo()
+    resultado = aplicar_modo(examen, "alumno")
+    assert r"\renewcommand{\correctaImg}[1]{#1}" in resultado.preambulo

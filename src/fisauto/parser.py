@@ -53,17 +53,17 @@ def _extraer_opcion(texto: str) -> Opcion:
 def _parsear_pregunta(trozo : str) -> Pregunta:
     trozo = trozo.lstrip()
     if trozo.startswith("["):
-        fin= trozo.find("]")
+        fin = trozo.find("]")
         if fin == -1:
             raise ValueError(r"Corchete '[' abierto sin cerrar en una pregunta")
-        contenido_needspace= trozo[1:fin]
+        contenido_needspace = trozo[1:fin]
         if contenido_needspace.isdigit():
-            needspace= int(contenido_needspace)
-            trozo= trozo[fin+1:]
+            needspace = int(contenido_needspace)
+            trozo = trozo[fin + 1:]
         else:
-            needspace= 10
+            needspace = 10
     else:
-        needspace= 10
+        needspace = 10
     
     idx_lista = trozo.find(r"\begin{enumerate}")
     idx_grid = trozo.find(r"\opcionesGrid")
@@ -98,7 +98,7 @@ def _parsear_pregunta(trozo : str) -> Pregunta:
 
     else: 
         # tiene "\begin{enumerate}"
-        resto= trozo[idx_lista:]
+        resto = trozo[idx_lista:]
         idx_fin = resto.find(r"\end{enumerate}")
         if idx_fin == -1:
             raise ValueError(r"Bloque \begin{enumerate} sin cerrar")

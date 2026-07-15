@@ -39,6 +39,8 @@ Fisauto es una herramienta de línea de comandos escrita en Python que actúa so
   - `dificultad_cognitiva`: intervenciones tipográficas más simplificación semántica de enunciados largos mediante un modelo de lenguaje.
 - **Modo profesor / alumno / ambas**: el modo `profesor` renderiza la opción correcta en negrita, `alumno` la deja indistinguible del resto, y `ambas` produce los dos ficheros por cada modelo en una sola ejecución.
 - **Sufijo automático de adaptación en el nombre del fichero**: los ficheros generados incluyen el nombre de la adaptación en su nombre cuando corresponde, evitando que dos ejecuciones con la misma semilla pero distinta adaptación se pisen.
+- **Prefijo automático por examen**: por defecto, el prefijo del nombre del fichero es el nombre del `.tex` de entrada sin extensión, de forma que dos ejecuciones sobre exámenes distintos con la misma semilla no colisionan en la misma carpeta de salida.
+- **Marca visual adaptativa de la opción correcta en modo profesor**: si la opción correcta es texto se pone en negrita; si es una imagen (`\includegraphics{...}`) se enmarca con un recuadro fino, ya que las imágenes no pueden ir en negrita. Fisauto detecta el tipo de contenido automáticamente.
 - **Cliente LLM multi-proveedor** (Groq y Google Gemini) con degradación elegante a modo simulación cuando no hay clave configurada.
 - **Validación anti-alucinación**: cada reformulación LLM se compara con el enunciado original mediante similitud léxica (índice de Jaccard); si el modelo aluciña, se descarta y se reintenta; si tras N intentos sigue sin haber una reformulación válida, se conserva el enunciado original.
 - **Historial CSV auditable** con todos los parámetros de cada ejecución.
@@ -111,10 +113,12 @@ python -m fisauto --input examples/main.tex --output-dir out --n-models 4 --seed
 
 Produce en la carpeta `out/`:
 
-- `modelo_0_seed42.tex`
-- `modelo_1_seed43.tex`
-- `modelo_2_seed44.tex`
-- `modelo_3_seed45.tex`
+- `main_0_seed42.tex`
+- `main_1_seed43.tex`
+- `main_2_seed44.tex`
+- `main_3_seed45.tex`
+
+El prefijo del nombre de fichero es el nombre del `.tex` de entrada sin extensión (en el ejemplo, `main`). Este comportamiento evita que dos ejecuciones sobre exámenes distintos con la misma semilla produzcan ficheros con el mismo nombre. Si prefieres un prefijo distinto, pásalo con `--prefix TU_PREFIJO`.
 
 Cada uno con las preguntas y opciones reordenadas de forma reproducible.
 
@@ -136,8 +140,8 @@ python -m fisauto --input examples/main.tex --output-dir out --n-models 2 --adap
 
 Los ficheros generados incorporan automáticamente el nombre de la adaptación:
 
-- `modelo_0_seed42_baja_vision.tex`
-- `modelo_1_seed43_baja_vision.tex`
+- `main_0_seed42_baja_vision.tex`
+- `main_1_seed43_baja_vision.tex`
 - etc.
 
 Esto evita que dos ejecuciones con la misma semilla pero distinta adaptación se pisen mutuamente. Por ejemplo, la siguiente secuencia:
@@ -147,7 +151,7 @@ python -m fisauto --input examples/main.tex --output-dir out --seed 42 --n-model
 python -m fisauto --input examples/main.tex --output-dir out --seed 42 --n-models 2 --adaptacion dislexia
 ```
 
-deja en `out/` los cuatro ficheros: `modelo_0_seed42.tex`, `modelo_1_seed43.tex`, `modelo_0_seed42_dislexia.tex` y `modelo_1_seed43_dislexia.tex`, permitiendo comparar visualmente el efecto de la adaptación.
+deja en `out/` los cuatro ficheros: `main_0_seed42.tex`, `main_1_seed43.tex`, `main_0_seed42_dislexia.tex` y `main_1_seed43_dislexia.tex`, permitiendo comparar visualmente el efecto de la adaptación.
 
 ### Generar versiones profesor y alumno
 
@@ -169,7 +173,7 @@ En modo `ambas`, cada modelo produce dos ficheros con sufijo `_profesor` y `_alu
 python -m fisauto --input examples/main.tex --n-models 4 --seed 42 --adaptacion dislexia --modo ambas
 ```
 
-Genera ocho ficheros del tipo `modelo_i_seedS_dislexia_profesor.tex` y `modelo_i_seedS_dislexia_alumno.tex`.
+Genera ocho ficheros del tipo `[nombre_examen]_i_seedS_dislexia_profesor.tex` y `[nombre_examen]_i_seedS_dislexia_alumno.tex`.
 
 ### Compilar los modelos generados a PDF
 
@@ -177,9 +181,9 @@ Los ficheros generados son `.tex` válidos, listos para compilar con cualquier m
 
 ```bash
 cd out
-pdflatex modelo_0_seed42.tex
+pdflatex main_0_seed42.tex
 # o, si el .tex tiene imágenes o tipografías especiales:
-xelatex modelo_0_seed42.tex
+xelatex main_0_seed42.tex
 ```
 
 Si el examen de entrada referencia imágenes externas (logos, diagramas), la carpeta con esas imágenes debe estar accesible desde la carpeta de salida. La solución más simple es copiar `examples/image/` junto a los `.tex` generados o compilar desde `examples/`.
@@ -192,7 +196,7 @@ Si el examen de entrada referencia imágenes externas (logos, diagramas), la car
 | `--output-dir` | Carpeta de salida (se crea si no existe) | `out` |
 | `--n-models` | Número de modelos a generar | `4` |
 | `--seed` | Semilla base. La versión `i` se genera con `seed + i`. Si se omite se autogenera y se imprime en pantalla | autogenerada |
-| `--prefix` | Prefijo del nombre de fichero de cada modelo | `modelo` |
+| `--prefix` | Prefijo del nombre de fichero de cada modelo | nombre del fichero de entrada sin extensión |
 | `--adaptacion` | Una de: `baja_vision`, `dislexia`, `tdah`, `dificultad_cognitiva` | (sin adaptación) |
 | `--modo` | `profesor` (correcta en negrita), `alumno` (indistinguible) o `ambas` | `profesor` |
 
@@ -248,11 +252,16 @@ $env:FISAUTO_LLM_DEBUG = "1"       # PowerShell
 
 ## Formato del archivo `.tex` de entrada
 
-El sistema requiere que el `.tex` de entrada defina tres macros en el preámbulo:
+El sistema requiere que el `.tex` de entrada defina cuatro macros en el preámbulo:
 
 ```latex
-% Marca la opción correcta. Fisauto la redefinirá según --modo (profesor / alumno).
+% Marca la opción correcta cuando es TEXTO. Fisauto la redefinirá según --modo.
 \newcommand{\correcta}[1]{\textbf{#1}}
+
+% Marca la opción correcta cuando es una IMAGEN (el docente no la usa directamente
+% en el cuerpo del examen: solo la declara aquí y fisauto la aplica automáticamente
+% al detectar \includegraphics en el contenido de la opción correcta).
+\newcommand{\correctaImg}[1]{{\setlength{\fboxsep}{1pt}\fbox{#1}}}
 
 % Marca cada pregunta. El argumento opcional N es el needspace en líneas.
 \newcommand{\pregunta}[1][10]{\needspace{#1\baselineskip}\item}
@@ -284,10 +293,10 @@ Y las preguntas deben ir dentro de un `\begin{enumerate}...\end{enumerate}` exte
 
 En la carpeta `examples/` se distribuyen dos plantillas de referencia listas para usar:
 
-- `examples/plantilla_minima.tex`: plantilla autocontenida con las tres macros y dos preguntas de ejemplo. Compila sin imágenes externas y es la más adecuada para empezar un examen desde cero.
+- `examples/plantilla_minima.tex`: plantilla autocontenida con las cuatro macros y dos preguntas de ejemplo. Compila sin imágenes externas y es la más adecuada para empezar un examen desde cero.
 - `examples/main.tex`: examen real de Fundamentos de Ingeniería del Software con la cabecera institucional completa de la ETSISI (logos UPM y ETSISI, banda superior con fecha y duración, insignia de versión). Es la más adecuada para adaptar la cabecera institucional propia y ver los dos formatos de opciones (lista y rejilla 2×2).
 
-Junto a ellas hay seis exámenes auxiliares (`main_matematicas.tex`, `main_python.tex`, `main_cultura.tex`, `main_fis_modeloB.tex`, `main_fis_modeloC.tex`, `main_fis_modeloD.tex`) útiles como material adicional de prueba, y la carpeta `examples/image/` con los recursos gráficos referenciados desde `main.tex` (logos institucionales, imagen del bloque de instrucciones y diagramas de las preguntas).
+Junto a ellas hay tres plantillas auxiliares (`main_matematicas.tex`, `main_python.tex`, `main_cultura.tex`) útiles como material adicional de prueba, tres ejemplos generados a modo de referencia (`main_0_seed42.tex`, `main_1_seed43.tex`, `main_2_seed44.tex`, producidos ejecutando fisauto sobre `main.tex` con semilla 42), y la carpeta `examples/image/` con los recursos gráficos referenciados desde `main.tex` (logos institucionales, imagen del bloque de instrucciones y diagramas de las preguntas).
 
 ---
 
@@ -301,7 +310,7 @@ Los ficheros generados por fisauto siguen el patrón siguiente:
 
 donde:
 
-- `{prefix}` es el valor del argumento `--prefix` (por defecto `modelo`).
+- `{prefix}` es el valor del argumento `--prefix`. Si no se pasa, por defecto es el nombre del fichero de entrada sin extensión (por ejemplo, `main_cultura.tex` → prefijo `main_cultura`).
 - `{i}` es el índice del modelo dentro de la ejecución, empezando en 0.
 - `{S}` es la semilla concreta usada para esa versión (`seed` base más `i`).
 - `_adaptacion` aparece únicamente si se pasó `--adaptacion`, y contiene el nombre de la adaptación (`baja_vision`, `dislexia`, `tdah` o `dificultad_cognitiva`).
@@ -311,10 +320,10 @@ Ejemplos:
 
 | Comando | Nombre generado |
 |---|---|
-| `--seed 42 --n-models 1` | `modelo_0_seed42.tex` |
-| `--seed 42 --n-models 1 --adaptacion dislexia` | `modelo_0_seed42_dislexia.tex` |
-| `--seed 42 --n-models 1 --modo ambas` | `modelo_0_seed42_profesor.tex` y `modelo_0_seed42_alumno.tex` |
-| `--seed 42 --n-models 1 --adaptacion tdah --modo ambas` | `modelo_0_seed42_tdah_profesor.tex` y `modelo_0_seed42_tdah_alumno.tex` |
+| `--seed 42 --n-models 1` | `main_0_seed42.tex` |
+| `--seed 42 --n-models 1 --adaptacion dislexia` | `main_0_seed42_dislexia.tex` |
+| `--seed 42 --n-models 1 --modo ambas` | `main_0_seed42_profesor.tex` y `main_0_seed42_alumno.tex` |
+| `--seed 42 --n-models 1 --adaptacion tdah --modo ambas` | `main_0_seed42_tdah_profesor.tex` y `main_0_seed42_tdah_alumno.tex` |
 
 Esta convención de nombres garantiza que ejecuciones con la misma semilla base pero distinta adaptación (o distinto modo) no se sobreescriban entre sí, y permite tener en una misma carpeta el conjunto completo de variantes del examen para comparar.
 
@@ -329,6 +338,8 @@ fecha, archivo_entrada, semilla_base, n_modelos, adaptacion, modo, archivos_gene
 ```
 
 Este historial es la fuente única de verdad para regenerar cualquier examen histórico. Basta abrir el CSV en Excel, LibreOffice Calc o Google Sheets, filtrar por fecha o por archivo de entrada, y ejecutar de nuevo el comando con la semilla correspondiente para obtener ficheros idénticos byte a byte.
+
+**Aviso al usuario de Windows**: si tienes el `_historial.csv` abierto en Excel u otra aplicación con acceso exclusivo mientras ejecutas fisauto, la escritura del historial puede fallar. En ese caso, fisauto termina correctamente (los `.tex` se generan igual), avisa por pantalla del motivo y devuelve código 0 sin registrar la ejecución en el historial. Cierra Excel y vuelve a ejecutar si necesitas la entrada.
 
 ---
 
@@ -388,7 +399,6 @@ Cobertura global superior al 88 % (100 % en los módulos del dominio).
 ```
 .
 ├── README.md                       # Este archivo
-├── DIARIO.md                       # Diario del desarrollo
 ├── pyproject.toml                  # Configuración del paquete y dependencias
 ├── .gitignore
 ├── examples/                       # Plantillas y exámenes de ejemplo
@@ -397,9 +407,9 @@ Cobertura global superior al 88 % (100 % en los módulos del dominio).
 │   ├── main_matematicas.tex
 │   ├── main_python.tex
 │   ├── main_cultura.tex
-│   ├── main_fis_modeloB.tex
-│   ├── main_fis_modeloC.tex
-│   ├── main_fis_modeloD.tex
+│   ├── main_0_seed42.tex            # Ejemplo generado (fisauto --input main.tex --seed 42)
+│   ├── main_1_seed43.tex            # Ejemplo generado
+│   ├── main_2_seed44.tex            # Ejemplo generado
 │   └── image/                      # Logos y diagramas referenciados por main.tex
 │       ├── logoescudoupm.png
 │       ├── etsisilogo.png
@@ -447,7 +457,7 @@ Cobertura global superior al 88 % (100 % en los módulos del dominio).
 
 - **Adaptación de imágenes a texto alternativo**: no implementada. Las opciones que contienen imágenes no se describen textualmente para estudiantes con ceguera severa. Su solución requiere modelos de lenguaje multimodales más una validación específica para que la descripción generada no revele la respuesta correcta.
 - **Conservación estricta de la estructura sintáctica del enunciado**: el modelo de lenguaje puede en ocasiones transformar una interrogación en una afirmación al reformular. Estos casos pasan la validación por similitud léxica al compartir vocabulario, pero perderían el matiz pedagógico.
-- **Dependencia de una convención LaTeX concreta**: el sistema exige el uso de las tres macros (`\pregunta`, `\correcta`, `\opcionesGrid`) y un `\begin{enumerate}` exterior. Otros entornos (como el paquete `exam`) requerirían adaptar el fichero de entrada.
+- **Dependencia de una convención LaTeX concreta**: el sistema exige el uso de cuatro macros (`\pregunta`, `\correcta`, `\correctaImg`, `\opcionesGrid`) y un `\begin{enumerate}` exterior. Otros entornos (como el paquete `exam`) requerirían adaptar el fichero de entrada.
 - **Sobreescritura sin advertencia** cuando el nombre de fichero coincide entre dos ejecuciones. El sufijo automático de adaptación mitiga este problema para el caso más frecuente (ejecuciones con y sin adaptación sobre la misma semilla), pero no lo elimina por completo.
 
 ### Líneas futuras identificadas

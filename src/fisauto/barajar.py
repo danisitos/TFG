@@ -1,9 +1,7 @@
 import random
 from dataclasses import replace
 
-from fisauto import examen
 from fisauto.examen import Examen
-from fisauto.pregunta import Pregunta
 
 
 def barajar(examen: Examen, seed: int) -> Examen:
