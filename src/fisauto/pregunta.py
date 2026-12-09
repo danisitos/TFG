@@ -24,7 +24,7 @@ class Pregunta:
             for opcion in self.opciones:
                 partes.append(f"    \\item {opcion.to_latex()}")
             partes.append("  \\end{enumerate}")
-        else:  # grid
+        else:  
             partes.append(f"  \\opcionesGrid{{{self.grid_ancho}}}")
             for opcion in self.opciones:
                 partes.append(f"    {{{opcion.to_latex()}}}")

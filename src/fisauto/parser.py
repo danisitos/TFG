@@ -146,6 +146,15 @@ def parsear(ruta_tex: Path) -> Examen:
     # 4. Parsear cada trozo de pregunta a un objeto Pregunta
     preguntas = [_parsear_pregunta(t) for t in trozos_pregunta]
 
+    for numero, pregunta in enumerate(preguntas, start=1):
+        if not pregunta.enunciado.strip():
+            raise ValueError(f"La pregunta {numero} no tiene enunciado")
+        correctas = sum(1 for o in pregunta.opciones if o.es_correcta)
+        if correctas == 0:
+            raise ValueError(f"La pregunta {numero} no tiene ninguna opción correcta")
+        if correctas > 1:
+            raise ValueError(f"La pregunta {numero} tiene {correctas} opciones correctas (debe haber exactamente una)")
+
     # 5. Reconstruir las partes opacas que el Examen guardará tal cual.
     preambulo = content[:inicio_cuerpo] + pre_cuerpo
     # El cierre incluye el \end{enumerate} del entorno exterior + \end{document} + cola.

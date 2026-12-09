@@ -168,3 +168,51 @@ def test_parsear_examen_ejemplo_matematicas():
         pytest.skip("examples/main_matematicas.tex no disponible")
     examen = parsear(ruta)
     assert len(examen.preguntas) == 15
+
+
+def test_parsear_pregunta_sin_enunciado_lanza_error(tmp_path: Path):
+    contenido = _tex_completo(
+        r"\pregunta"
+        "\n"
+        r"\begin{enumerate}[label=\alph*)]"
+        "\n"
+        r"\item Londres" "\n"
+        r"\item \correcta{Madrid}" "\n"
+        r"\end{enumerate}"
+    )
+    ruta = tmp_path / "sin_enunciado.tex"
+    ruta.write_text(contenido, encoding="utf-8")
+    with pytest.raises(ValueError, match="no tiene enunciado"):
+        parsear(ruta)
+
+
+def test_parsear_pregunta_sin_opcion_correcta_lanza_error(tmp_path: Path):
+    contenido = _tex_completo(
+        r"\pregunta ¿Cual es la capital de Francia?"
+        "\n"
+        r"\begin{enumerate}[label=\alph*)]"
+        "\n"
+        r"\item Londres" "\n"
+        r"\item Madrid" "\n"
+        r"\end{enumerate}"
+    )
+    ruta = tmp_path / "sin_correcta.tex"
+    ruta.write_text(contenido, encoding="utf-8")
+    with pytest.raises(ValueError, match="no tiene ninguna opción correcta"):
+        parsear(ruta)
+
+
+def test_parsear_pregunta_con_varias_correctas_lanza_error(tmp_path: Path):
+    contenido = _tex_completo(
+        r"\pregunta ¿Cual es la capital de Francia?"
+        "\n"
+        r"\begin{enumerate}[label=\alph*)]"
+        "\n"
+        r"\item \correcta{Paris}" "\n"
+        r"\item \correcta{Madrid}" "\n"
+        r"\end{enumerate}"
+    )
+    ruta = tmp_path / "varias_correctas.tex"
+    ruta.write_text(contenido, encoding="utf-8")
+    with pytest.raises(ValueError, match="opciones correctas"):
+        parsear(ruta)

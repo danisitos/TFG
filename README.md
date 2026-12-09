@@ -314,7 +314,7 @@ donde:
 - `{i}` es el índice del modelo dentro de la ejecución, empezando en 0.
 - `{S}` es la semilla concreta usada para esa versión (`seed` base más `i`).
 - `_adaptacion` aparece únicamente si se pasó `--adaptacion`, y contiene el nombre de la adaptación (`baja_vision`, `dislexia`, `tdah` o `dificultad_cognitiva`).
-- `_modo` aparece únicamente si se pasó `--modo ambas`, y vale `_profesor` o `_alumno`.
+- `_modo` aparece en la versión de alumno (tanto con `--modo alumno` como con `--modo ambas`) como `_alumno`, y en la de profesor (`_profesor`) únicamente con `--modo ambas`; en modo profesor individual se omite por ser el modelo base.
 
 Ejemplos:
 
@@ -322,6 +322,7 @@ Ejemplos:
 |---|---|
 | `--seed 42 --n-models 1` | `main_0_seed42.tex` |
 | `--seed 42 --n-models 1 --adaptacion dislexia` | `main_0_seed42_dislexia.tex` |
+| `--seed 42 --n-models 1 --modo alumno` | `main_0_seed42_alumno.tex` |
 | `--seed 42 --n-models 1 --modo ambas` | `main_0_seed42_profesor.tex` y `main_0_seed42_alumno.tex` |
 | `--seed 42 --n-models 1 --adaptacion tdah --modo ambas` | `main_0_seed42_tdah_profesor.tex` y `main_0_seed42_tdah_alumno.tex` |
 

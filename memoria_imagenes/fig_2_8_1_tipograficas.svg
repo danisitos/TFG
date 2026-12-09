@@ -1,0 +1,61 @@
+<svg viewBox="0 0 860 440" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .panel-body { fill: #ffffff; stroke: #222; stroke-width: 1.4; }
+      .panel-header { fill: #f4f4f4; stroke: #222; stroke-width: 1.4; }
+      .header-title { font-family: "Liberation Sans","DejaVu Sans",sans-serif; font-size: 12px; font-weight: 700; fill: #222; }
+      .header-subtitle { font-family: "Liberation Sans","DejaVu Sans",sans-serif; font-size: 9.5px; font-style: italic; fill: #555; }
+      .txt-standard { font-family: "Liberation Serif","DejaVu Serif",serif; font-size: 11px; fill: #222; }
+      .txt-baja-vision { font-family: "Liberation Sans","DejaVu Sans",sans-serif; font-size: 15px; fill: #222; font-weight: 500; }
+      .txt-dislexia { font-family: "Liberation Sans","DejaVu Sans",sans-serif; font-size: 12px; fill: #222; letter-spacing: 0.4px; }
+    </style>
+  </defs>
+  <rect x="15" y="20" width="270" height="400" class="panel-body"/>
+  <rect x="15" y="20" width="270" height="55" class="panel-header"/>
+  <text x="150" y="42" text-anchor="middle" class="header-title">ESTÁNDAR</text>
+  <text x="150" y="60" text-anchor="middle" class="header-subtitle">Serif · 11 pt · interlineado 1,0</text>
+  <text x="150" y="70" text-anchor="middle" class="header-subtitle">justificado · sangría 1ª línea</text>
+  <text x="30" y="105" class="txt-standard">    El sistema debe garantizar</text>
+  <text x="30" y="119" class="txt-standard">que todos los estudiantes</text>
+  <text x="30" y="133" class="txt-standard">puedan leer el enunciado sin</text>
+  <text x="30" y="147" class="txt-standard">barreras derivadas del formato</text>
+  <text x="30" y="161" class="txt-standard">tipográfico elegido por el</text>
+  <text x="30" y="175" class="txt-standard">docente al redactar el examen.</text>
+  <text x="30" y="205" class="txt-standard">    Cada versión debe ser</text>
+  <text x="30" y="219" class="txt-standard">equivalente en dificultad para</text>
+  <text x="30" y="233" class="txt-standard">no penalizar al estudiante que</text>
+  <text x="30" y="247" class="txt-standard">recibe una adaptación frente</text>
+  <text x="30" y="261" class="txt-standard">al que no la recibe.</text>
+  <rect x="295" y="20" width="270" height="400" class="panel-body"/>
+  <rect x="295" y="20" width="270" height="55" class="panel-header"/>
+  <text x="430" y="42" text-anchor="middle" class="header-title">ADAPTADO A BAJA VISIÓN</text>
+  <text x="430" y="60" text-anchor="middle" class="header-subtitle">Sans-serif · 14 pt · interlineado 1,5</text>
+  <text x="430" y="70" text-anchor="middle" class="header-subtitle">justificado</text>
+  <text x="308" y="105" class="txt-baja-vision">El sistema debe</text>
+  <text x="308" y="128" class="txt-baja-vision">garantizar que todos</text>
+  <text x="308" y="151" class="txt-baja-vision">los estudiantes puedan</text>
+  <text x="308" y="174" class="txt-baja-vision">leer el enunciado sin</text>
+  <text x="308" y="197" class="txt-baja-vision">barreras derivadas del</text>
+  <text x="308" y="220" class="txt-baja-vision">formato tipográfico.</text>
+  <text x="308" y="260" class="txt-baja-vision">Cada versión debe ser</text>
+  <text x="308" y="283" class="txt-baja-vision">equivalente en dificultad</text>
+  <text x="308" y="306" class="txt-baja-vision">para no penalizar al</text>
+  <text x="308" y="329" class="txt-baja-vision">estudiante que recibe</text>
+  <text x="308" y="352" class="txt-baja-vision">una adaptación.</text>
+  <rect x="575" y="20" width="270" height="400" class="panel-body"/>
+  <rect x="575" y="20" width="270" height="55" class="panel-header"/>
+  <text x="710" y="42" text-anchor="middle" class="header-title">ADAPTADO A DISLEXIA</text>
+  <text x="710" y="60" text-anchor="middle" class="header-subtitle">Sans-serif · 12 pt · interlineado 1,4</text>
+  <text x="710" y="70" text-anchor="middle" class="header-subtitle">alineado izquierda · sin sangría</text>
+  <text x="588" y="105" class="txt-dislexia">El sistema debe garantizar que</text>
+  <text x="588" y="124" class="txt-dislexia">todos los estudiantes puedan</text>
+  <text x="588" y="143" class="txt-dislexia">leer el enunciado sin barreras</text>
+  <text x="588" y="162" class="txt-dislexia">derivadas del formato</text>
+  <text x="588" y="181" class="txt-dislexia">tipográfico elegido por el</text>
+  <text x="588" y="200" class="txt-dislexia">docente al redactar el examen.</text>
+  <text x="588" y="240" class="txt-dislexia">Cada versión debe ser</text>
+  <text x="588" y="259" class="txt-dislexia">equivalente en dificultad para</text>
+  <text x="588" y="278" class="txt-dislexia">no penalizar al estudiante que</text>
+  <text x="588" y="297" class="txt-dislexia">recibe una adaptación frente</text>
+  <text x="588" y="316" class="txt-dislexia">al que no la recibe.</text>
+</svg>

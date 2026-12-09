@@ -36,6 +36,7 @@ from fisauto.barajar import barajar
 from fisauto.parser import parsear
 from fisauto.modo import aplicar_modo
 from fisauto.adaptaciones import baja_vision, dislexia, tdah, dificultad_cognitiva
+from fisauto.adaptaciones._llm_client import PREFIJO_SIMULACION
 
 
 ADAPTACIONES_VALIDAS = ("baja_vision", "dislexia", "tdah", "dificultad_cognitiva")
@@ -218,7 +219,30 @@ def main(argv: list[str] | None = None) -> int:
 
     examen_base = examen_original
     if args.adaptacion:
+        es_cognitiva = args.adaptacion in ("tdah", "dificultad_cognitiva")
+        if es_cognitiva:
+            print("  Aplicando reformulación de enunciados (puede tardar unos segundos si usa un LLM)...")
         examen_base = ADAPTACIONES[args.adaptacion](examen_original)
+        if es_cognitiva:
+            reformulados = 0
+            simulados = 0
+            for original, adaptada in zip(examen_original.preguntas, examen_base.preguntas):
+                if adaptada.enunciado.startswith(PREFIJO_SIMULACION):
+                    simulados += 1
+                elif adaptada.enunciado != original.enunciado:
+                    reformulados += 1
+            partes = []
+            if reformulados:
+                partes.append(f"{reformulados} con LLM real")
+            if simulados:
+                partes.append(f"{simulados} en modo simulación")
+            if partes:
+                print(f"  Reformulación de enunciados: {', '.join(partes)}.")
+                if simulados:
+                    print("  (Simulación = no se encontró GROQ_API_KEY/GEMINI_API_KEY o la llamada falló; esos enunciados NO se reformularon y van marcados con [adaptado-simulado].)")
+            else:
+                print("  Reformulación de enunciados: ninguno superó el umbral de longitud; sin cambios.")
+        print()
 
     archivos_generados: list[str] = []
     for i in range(args.n_models):
@@ -230,7 +254,7 @@ def main(argv: list[str] | None = None) -> int:
         for modo in modos_a_generar:
             modelo_modo = aplicar_modo(modelo, modo)
             sufijo_adaptacion = f"_{args.adaptacion}" if args.adaptacion else ""
-            sufijo_modo = f"_{modo}" if args.modo == "ambas" else ""
+            sufijo_modo = f"_{modo}" if (args.modo == "ambas" or modo == "alumno") else ""
             nombre_archivo = f"{prefix}_{i}_seed{semilla_modelo}{sufijo_adaptacion}{sufijo_modo}.tex"
             ruta_salida = args.output_dir / nombre_archivo
             ruta_salida.write_text(modelo_modo.to_latex(), encoding="utf-8")
